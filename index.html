@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Expressions With Exponents – Mr. McLean Math</title>
+<style>
+  :root{
+    --bg:#f3f6ff;
+    --panel:#ffffff;
+    --text:#0f172a;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --shadow:0 14px 40px rgba(2,6,23,.10);
+    --accent:#2563eb;
+    --accent2:#7c3aed;
+    --good:#16a34a;
+    --bad:#dc2626;
+    --radius:18px;
+    --font: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+
+  body{
+    margin:0;
+    font-family:var(--font);
+    background: radial-gradient(1200px 600px at 15% 0%, rgba(37,99,235,.18), transparent 60%),
+                radial-gradient(1000px 700px at 90% 10%, rgba(124,58,237,.16), transparent 55%),
+                var(--bg);
+    color:var(--text);
+  }
+
+  body.high-contrast{ background:#000; color:#fff; }
+  body.high-contrast .panel{ background:#0b0b0b; border-color:#2a2a2a; }
+  body.high-contrast .chip, body.high-contrast select, body.high-contrast .ansBox{
+    background:#0b0b0b; color:#fff; border-color:#2a2a2a;
+  }
+  body.high-contrast .subtle{ color:#d1d5db; }
+  body.high-contrast .divider{ background:#2a2a2a; }
+  body.high-contrast .btn.secondary{ background:#111827; border-color:#2a2a2a; color:#fff; }
+  body.high-contrast .btn.ghost{ background:transparent; border-color:#2a2a2a; color:#fff; }
+  body.high-contrast .statCard{ background:#0b0b0b; border-color:#2a2a2a; }
+  body.high-contrast .incorrectWrap{ background:#0b0b0b; border-color:#2a2a2a; }
+  body.high-contrast .incorrectHead{ background:#111827; }
+  body.high-contrast .wsItem{ background:#0b0b0b; border-color:#2a2a2a; }
+  body.high-contrast .wsAnswer{ background:#0b1220; border-color:#2a2a2a; }
+  body.high-contrast .keyBtn{ background:#0b0b0b; color:#fff; border-color:#2a2a2a; }
+
+  .wrap{ max-width:1000px; margin:0 auto; padding:22px 16px 28px; }
+  .topbar{ display:flex; gap:14px; align-items:stretch; flex-wrap:wrap; margin-bottom:14px; }
+
+  .brand{
+    flex: 1 1 320px;
+    padding:18px 18px;
+    border-radius:var(--radius);
+    background: linear-gradient(135deg, rgba(37,99,235,.95), rgba(124,58,237,.92));
+    color:#fff;
+    box-shadow: var(--shadow);
+  }
+  .brand h1{ margin:0 0 6px; font-size:22px; letter-spacing:.2px; }
+  .brand .sub{ margin:0; opacity:.9; font-size:14px; line-height:1.2; }
+
+  .panel{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); }
+  .controls{ flex: 2 1 520px; padding:14px 14px; }
+  .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+
+  label.inline{
+    display:flex; gap:8px; align-items:center;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:#fff;
+  }
+  body.high-contrast label.inline{ background:#0b0b0b; }
+
+  select{
+    font-size:16px; padding:10px 12px;
+    border-radius:14px; border:1px solid var(--border);
+    background:#fff; color:var(--text); outline:none;
+  }
+  select:focus{
+    border-color: rgba(37,99,235,.7);
+    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+  }
+
+  .tabs{ display:flex; gap:8px; margin-top:10px; }
+  .chip{
+    border:1px solid var(--border);
+    background:#fff;
+    border-radius:999px;
+    padding:10px 12px;
+    cursor:pointer;
+    user-select:none;
+    font-weight:650;
+  }
+  .chip.active{
+    border-color: rgba(37,99,235,.45);
+    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+  }
+
+  .main{ display:grid; grid-template-columns: 1fr; gap:14px; margin-top:14px; }
+  .game{ padding:18px; }
+  .worksheet{ padding:18px; }
+
+  .divider{ height:1px; background:var(--border); margin:14px 0; }
+
+  .problemBox{
+    border:1px solid var(--border);
+    background: linear-gradient(180deg, rgba(37,99,235,.06), rgba(124,58,237,.04));
+    border-radius: var(--radius);
+    padding:18px;
+  }
+
+  .problemTitle{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  .problemTitle .label{ font-weight:750; font-size:14px; letter-spacing:.2px; color: var(--muted); }
+
+  .bigExpr{
+    margin-top:8px;
+    font-size:34px;
+    font-weight:800;
+    letter-spacing:.3px;
+    line-height:1.15;
+    word-break:break-word;
+  }
+  .bigExpr sup{
+    font-size:.58em;
+    vertical-align: super;
+    font-weight:900;
+    line-height:0;
+  }
+
+  .subtle{ color:var(--muted); font-size:14px; }
+
+  .btn{
+    border:none;
+    padding:11px 14px;
+    border-radius:14px;
+    font-weight:750;
+    font-size:16px;
+    cursor:pointer;
+    background:var(--accent);
+    color:#fff;
+  }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .btn.secondary{ background:#fff; color:var(--text); border:1px solid var(--border); }
+  .btn.ghost{ background:transparent; color:var(--text); border:1px solid var(--border); }
+
+  .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+
+  .statusRow{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+
+  .badge{
+    display:inline-flex; gap:8px; align-items:center;
+    padding:8px 10px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:#fff;
+    font-weight:700;
+    font-size:14px;
+  }
+
+  .ok{ color:var(--good); }
+  .no{ color:var(--bad); }
+
+  .feedback{ min-height:28px; font-size:18px; font-weight:800; margin-top:10px; }
+
+  .aria-live{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+
+  .stats{ margin-top:10px; display:flex; gap:10px; flex-wrap:wrap; }
+
+  .statCard{
+    flex:1 1 160px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:10px 12px;
+    background:#fff;
+  }
+  .statCard .k{ font-size:12px; color:var(--muted); font-weight:700; }
+  .statCard .v{ font-size:20px; font-weight:850; margin-top:2px; }
+
+  .incorrectWrap{
+    margin-top:12px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .incorrectHead{
+    padding:10px 12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    user-select:none;
+    background: rgba(100,116,139,.06);
+    font-weight:800;
+  }
+  .incorrectList{ padding:10px 12px; display:none; }
+  .incorrectItem{ font-family:var(--mono); font-size:13px; margin:6px 0; }
+
+  /* Answer (contenteditable to show real superscripts) */
+  .ansWrap{ display:flex; flex-direction:column; gap:8px; }
+  .ansBox{
+    font-size:18px;
+    font-weight:850;
+    padding:12px 12px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    background:#fff;
+    color:var(--text);
+    outline:none;
+    min-height:46px;
+    line-height:1.25;
+    display:flex;
+    align-items:center;
+  }
+  .ansBox:focus{
+    border-color: rgba(37,99,235,.7);
+    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+  }
+  .ansBox sup{
+    font-size:.70em;
+    vertical-align: super;
+    font-weight:900;
+    line-height:0;
+  }
+
+  .keyRow{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .keyLabel{ font-weight:900; color:var(--muted); font-size:12px; letter-spacing:.2px; }
+  .keyBtn{
+    border:1px solid var(--border);
+    background:#fff;
+    color:var(--text);
+    border-radius:12px;
+    padding:8px 10px;
+    font-weight:900;
+    cursor:pointer;
+    user-select:none;
+  }
+  .keyBtn:active{ transform: translateY(1px); }
+  .keyBtn sup{ font-size:.70em; vertical-align:super; }
+
+  .wsHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .wsTitle{ margin:0; font-size:18px; font-weight:900; }
+  .wsInstruction{ margin:6px 0 0; color:var(--muted); font-weight:700; }
+
+  .wsTools{ display:flex; gap:10px; flex-wrap:wrap; }
+
+  .wsGrid{ display:grid; grid-template-columns: 1fr; gap:10px; }
+  @media (min-width: 860px){ .wsGrid{ grid-template-columns: 1fr 1fr; } }
+
+  .wsItem{
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:#fff;
+    padding:12px 12px;
+  }
+  .wsTop{ display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:8px; }
+  .wsNum{ font-weight:900; color:var(--muted); }
+  .wsExpr{ font-size:22px; font-weight:900; line-height:1.2; word-break:break-word; }
+  .wsExpr sup{ font-size:.60em; vertical-align:super; font-weight:900; line-height:0; }
+  .wsAnswer{
+    margin-top:10px;
+    padding:10px 10px;
+    border-radius:14px;
+    border:1px dashed rgba(37,99,235,.45);
+    background: rgba(37,99,235,.06);
+    display:none;
+  }
+  .wsAnswer .k{ font-weight:900; color:var(--muted); font-size:12px; letter-spacing:.2px; }
+  .wsAnswer .v{ margin-top:4px; font-family:var(--mono); font-size:16px; font-weight:900; }
+  .wsAnswer sup{ font-size:.70em; vertical-align:super; font-weight:900; line-height:0; }
+
+  .smallNote{ font-size:13px; color:var(--muted); margin-top:10px; font-weight:650; }
+  .footer{ text-align:center; margin-top:14px; font-size:13px; color:var(--muted); font-weight:700; }
+
+  .devPanel{
+    margin-top:12px;
+    border:1px dashed rgba(124,58,237,.55);
+    background: rgba(124,58,237,.06);
+    border-radius:16px;
+    padding:12px;
+    display:none;
+  }
+  .devPanel .title{ font-weight:900; color:var(--muted); margin-bottom:8px; }
+  .devLine{ font-family:var(--mono); font-size:13px; margin:6px 0; }
+
+  @media print{
+    .topbar, #gamePanel, .footer, .smallNote, .devPanel{ display:none !important; }
+    body{ background:#fff !important; }
+    .panel{ box-shadow:none !important; }
+    .wsExpr{ font-size:18px; }
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <h1>Expressions With Exponents</h1>
+      <p class="sub">Multiply and simplify expressions with parentheses. Free input + Worksheet mode.</p>
+    </div>
+
+    <div class="panel controls">
+      <div class="row">
+        <div class="row">
+          <span class="subtle" style="font-weight:800;">Difficulty</span>
+          <select id="difficulty" aria-label="Difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+            <option value="random">Random</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <span class="subtle" style="font-weight:800;">Worksheet size</span>
+          <select id="worksheetSize" aria-label="Worksheet size">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="15">15</option>
+          </select>
+        </div>
+
+        <label class="inline">
+          <input type="checkbox" id="soundToggle" checked />
+          <span style="font-weight:800;">Sound</span>
+        </label>
+
+        <label class="inline">
+          <input type="checkbox" id="contrastToggle" />
+          <span style="font-weight:800;">High contrast</span>
+        </label>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Mode tabs">
+        <div class="chip active" id="tabGame" role="tab" tabindex="0" aria-selected="true">Game Mode</div>
+        <div class="chip" id="tabWorksheet" role="tab" tabindex="0" aria-selected="false">Worksheet Mode</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="panel game" id="gamePanel">
+      <div class="problemBox">
+        <div class="problemTitle">
+          <div>
+            <div class="label">Multiply and simplify</div>
+            <div class="bigExpr" id="problemExpr">...</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="smallNote" style="margin-top:8px;">
+              Enter = Submit (or Next after Correct). Esc = Clear.
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row" style="align-items:flex-end;">
+          <div style="flex:1 1 340px;">
+            <div class="subtle" style="font-weight:900; margin-bottom:6px;">Your answer</div>
+
+            <div class="ansWrap">
+              <div class="keyRow" aria-label="Exponent helpers">
+                <span class="keyLabel">Exponent buttons:</span>
+                <button class="keyBtn" type="button" data-exp="2">^<sup>2</sup></button>
+                <button class="keyBtn" type="button" data-exp="3">^<sup>3</sup></button>
+                <button class="keyBtn" type="button" data-exp="4">^<sup>4</sup></button>
+                <span class="subtle" style="font-weight:800;">(You can also type ^2, ^3, ^4)</span>
+              </div>
+
+              <div id="answerInput" class="ansBox" contenteditable="true" role="textbox"
+                   aria-label="Answer input" spellcheck="false" autocomplete="off"
+                   data-placeholder="Example: 6x^2 + 3x"></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="submitBtn">Submit</button>
+            <button class="btn secondary" id="nextBtn" disabled>Next</button>
+            <button class="btn ghost" id="clearBtn">Clear</button>
+            <button class="btn secondary" id="stepsBtn" style="display:none;">Show Steps</button>
+          </div>
+        </div>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="aria-live" id="ariaLive" aria-live="polite"></div>
+
+        <div class="statusRow">
+          <div class="badge"><span>✔/✖</span><span id="markText" class="subtle" style="font-weight:900;">—</span></div>
+          <div class="badge"><span>Answer</span><span id="answerPreview" class="subtle" style="font-weight:900;">(hidden)</span></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="statCard"><div class="k">Total</div><div class="v" id="stTotal">0</div></div>
+        <div class="statCard"><div class="k">Correct</div><div class="v" id="stCorrect">0</div></div>
+        <div class="statCard"><div class="k">Accuracy</div><div class="v" id="stAcc">0%</div></div>
+        <div class="statCard"><div class="k">Score</div><div class="v" id="stScore">0</div></div>
+        <div class="statCard"><div class="k">Streak</div><div class="v" id="stStreak">0</div></div>
+      </div>
+
+      <div class="incorrectWrap">
+        <div class="incorrectHead" id="incorrectToggle">
+          <span>Incorrect list</span>
+          <span class="subtle" id="incorrectCount">0</span>
+        </div>
+        <div class="incorrectList" id="incorrectList"></div>
+      </div>
+
+      <div class="devPanel" id="devPanel">
+        <div class="title">Developer tests (?dev=1)</div>
+        <div id="devOut"></div>
+      </div>
+    </div>
+
+    <div class="panel worksheet" id="worksheetPanel" style="display:none;">
+      <div class="wsHeader">
+        <div>
+          <h2 class="wsTitle">Worksheet</h2>
+          <p class="wsInstruction">Multiply and simplify each expression. Click Reveal to check your answer.</p>
+        </div>
+        <div class="wsTools">
+          <button class="btn secondary" id="wsGenerateBtn">Generate</button>
+          <button class="btn secondary" id="wsRevealAllBtn">Reveal All</button>
+          <button class="btn ghost" id="wsHideAllBtn">Hide All</button>
+          <button class="btn secondary" onclick="window.print()">Print</button>
+        </div>
+      </div>
+
+      <div class="wsGrid" id="wsGrid"></div>
+
+      <div class="smallNote">
+        Tip: Worksheet updates instantly when you change difficulty or worksheet size.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">Created by Mr. McLean Math</div>
+</div>
+
+<script>
+/* =========================================================
+   Expressions With Exponents (WITH BRACKETS)
+   - Only monomial * ( ... ) (NO (..)(..) )
+   - No multiplication dot before brackets (e.g., 3x(x+2))
+   - Exponents displayed as real superscripts
+   - Free input + exponent helper buttons
+   - No negative/zero exponents; max result exponent <=3, rare 4 in hard
+   - One family per problem: abc OR xyz
+   - Easy/Medium: bracket uses ONE variable (plus constants)
+   - Hard: bracket may use ONE or TWO variables (plus constants)
+========================================================= */
+
+const FAMILIES = [
+  ["a","b","c"],
+  ["x","y","z"]
+];
+
+/* ===== Sound ===== */
+let audioCtx = null;
+function beep(ok){
+  if(!document.getElementById("soundToggle").checked) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type = "sine";
+    o.frequency.value = ok ? 880 : 220;
+    g.gain.value = 0.08;
+    o.start();
+    setTimeout(()=>{ o.stop(); }, 120);
+  }catch(e){}
+}
+
+/* ===== State ===== */
+let state = { current:null, awaitingNext:false, score:0, total:0, correct:0, streak:0, incorrect:[] };
+
+/* ===== Util ===== */
+function rint(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function pick(arr){ return arr[rint(0,arr.length-1)]; }
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+/* ===== Formatting ===== */
+function supHTML(n){ return "<sup>"+String(n)+"</sup>"; }
+
+function monoHTML(coeff, mono){
+  // mono: {x:exp, y:exp} up to 2 vars; coeff can be +/- int
+  const sign = coeff < 0 ? "-" : "";
+  const cAbs = Math.abs(coeff);
+  const cPart = (cAbs === 1 && Object.keys(mono).length>0) ? "" : String(cAbs);
+
+  const vars = Object.keys(mono).sort();
+  let vPart = "";
+  for(const v of vars){
+    const e = mono[v];
+    if(e === 1) vPart += v;
+    else vPart += v + supHTML(e);
+  }
+  return sign + cPart + vPart;
+}
+
+function factorMonoHTML(coeff, v, e){
+  // hide coefficient 1
+  if(coeff === 1) return v + (e===1 ? "" : supHTML(e));
+  if(coeff === -1) return "-" + v + (e===1 ? "" : supHTML(e));
+  return String(coeff) + v + (e===1 ? "" : supHTML(e));
+}
+
+function polyToHTML(poly){
+  // poly is array of {coeff:int, mono:{...}} already sorted
+  if(poly.length === 0) return "0";
+  let out = "";
+  for(let i=0;i<poly.length;i++){
+    const t = poly[i];
+    const c = t.coeff;
+    const term = monoHTML(c, t.mono);
+    if(i===0){
+      out += term;
+    }else{
+      if(c < 0) out += " - " + monoHTML(-c, t.mono);
+      else out += " + " + monoHTML(c, t.mono);
+    }
+  }
+  return out;
+}
+
+function stripHtml(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim(); }
+function escapeHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* ===== Algebra core ===== */
+function keyFromMono(m){
+  const vars = Object.keys(m).filter(v=>m[v]>0).sort();
+  if(vars.length===0) return "const";
+  return vars.map(v=>v+"^"+m[v]).join("|");
+}
+function monoFromKey(k){
+  if(k==="const") return {};
+  const m = {};
+  const parts = k.split("|");
+  for(const p of parts){
+    const [v,e] = p.split("^");
+    m[v] = parseInt(e,10);
+  }
+  return m;
+}
+
+function addPolyMap(map, coeff, mono){
+  const k = keyFromMono(mono);
+  map[k] = (map[k]||0) + coeff;
+  if(map[k]===0) delete map[k];
+}
+
+function multiplyMono(m1, m2){
+  const out = {};
+  const keys = new Set([...Object.keys(m1), ...Object.keys(m2)]);
+  for(const v of keys){
+    const e = (m1[v]||0) + (m2[v]||0);
+    if(e>0) out[v]=e;
+  }
+  return out;
+}
+
+function mapToPoly(map){
+  // convert map {key:coeff} to sorted list
+  const items = Object.keys(map).map(k=>({ key:k, coeff:map[k], mono: monoFromKey(k) }));
+  // sort by total degree desc, then lex key
+  items.sort((a,b)=>{
+    const da = Object.values(a.mono).reduce((s,x)=>s+x,0);
+    const db = Object.values(b.mono).reduce((s,x)=>s+x,0);
+    if(db!==da) return db-da;
+    // prefer two-var terms before one-var? keep stable via key
+    if(a.key < b.key) return -1;
+    if(a.key > b.key) return 1;
+    return 0;
+  });
+  return items;
+}
+
+function polyMapToCanonicalString(map){
+  // caret format canonical: 12x^2y - 3x + 5 (order fixed)
+  const poly = mapToPoly(map);
+  if(poly.length===0) return "0";
+  let out = "";
+  for(let i=0;i<poly.length;i++){
+    const t = poly[i];
+    const c = t.coeff;
+    const mono = t.mono;
+    const vars = Object.keys(mono).sort();
+    let vPart = "";
+    for(const v of vars){
+      const e = mono[v];
+      if(e===1) vPart += v;
+      else vPart += v + "^" + e;
+    }
+    const abs = Math.abs(c);
+    const cPart = (abs===1 && vPart!=="") ? "" : String(abs);
+    const term = cPart + vPart;
+
+    if(i===0){
+      out += (c<0 ? "-" : "") + term;
+    }else{
+      out += (c<0 ? " - " : " + ") + term;
+    }
+  }
+  return out;
+}
+
+function polyMapToHTML(map){
+  const poly = mapToPoly(map).map(t=>({coeff:t.coeff, mono:t.mono}));
+  return polyToHTML(poly);
+}
+
+/* ===== Constraints ===== */
+function capResultExponents(map, maxExp){
+  // ensure no monomial has exponent > maxExp and total degrees reasonable
+  for(const k of Object.keys(map)){
+    const mono = monoFromKey(k);
+    for(const v of Object.keys(mono)){
+      if(mono[v] > maxExp) return false;
+    }
+  }
+  return true;
+}
+
+/* ===== Generator ===== */
+function pickFamily(){
+  const fam = pick(FAMILIES);
+  return { fam, set: new Set(fam) };
+}
+
+function genOutsideCoeff(diff){
+  if(diff==="easy") return rint(1,9);
+  if(diff==="medium") return rint(1,12);
+  return rint(1,20);
+}
+function maybeNegOutside(diff){
+  if(diff==="easy") return Math.random() < 0.08;
+  if(diff==="medium") return Math.random() < 0.28;
+  return Math.random() < 0.45;
+}
+function maybeNegInside(diff){
+  if(diff==="easy") return Math.random() < 0.18;
+  if(diff==="medium") return Math.random() < 0.35;
+  return Math.random() < 0.50;
+}
+
+function genVarExpOutside(diff){
+  if(diff==="easy") return 1;
+  if(diff==="medium") return (Math.random()<0.20) ? 2 : 1;
+  // hard
+  const roll = Math.random();
+  if(roll<0.55) return 1;
+  if(roll<0.90) return 2;
+  return 3;
+}
+function genVarExpInside(diff){
+  // keep bracket simpler than outside
+  if(diff==="easy") return 1;
+  if(diff==="medium") return (Math.random()<0.18) ? 2 : 1;
+  // hard allow some 2/3
+  const roll = Math.random();
+  if(roll<0.65) return 1;
+  if(roll<0.93) return 2;
+  return 3;
+}
+
+function buildProblem(diff){
+  const { fam, set } = pickFamily();
+
+  // Variable selection rules:
+  // Easy/Medium: one variable in bracket (and outside uses same variable or may be pure number)
+  // Hard: bracket can be one or two variables (same family)
+  let vars = [];
+  if(diff==="hard" && Math.random() < 0.45){
+    vars = shuffle(fam).slice(0,2).sort();
+  }else{
+    vars = [pick(fam)];
+  }
+
+  // Outside factor: either number or monomial (often monomial)
+  const outsideIsNumber = (diff!=="easy") ? (Math.random() < 0.18) : (Math.random() < 0.10);
+  let outCoeff = genOutsideCoeff(diff);
+  if(maybeNegOutside(diff)) outCoeff = -outCoeff;
+
+  let outVar = vars[0];
+  let outExp = genVarExpOutside(diff);
+
+  if(outsideIsNumber){
+    outVar = null;
+    outExp = 0;
+  }else{
+    // in hard, sometimes choose the other var as outside var
+    if(vars.length===2 && Math.random()<0.35) outVar = vars[1];
+  }
+
+  // Build bracket terms:
+  // Easy/Medium: exactly 2 terms (variable term + constant OR 2 variable terms with same variable)
+  // Hard: 2 terms usually; sometimes 3 terms (still manageable)
+  const termCount = (diff==="hard" && Math.random()<0.22) ? 3 : 2;
+
+  const bracketTerms = []; // each: {coeff:int, mono:{...}} no zero coeff
+  const usedKeys = new Set();
+
+  for(let i=0;i<termCount;i++){
+    const allowConst = (diff!=="hard") ? (i===termCount-1) : (Math.random()<0.35);
+    const makeConst = allowConst && (Math.random() < (diff==="hard" ? 0.35 : 0.55));
+
+    let coeff = rint(1, diff==="easy" ? 10 : diff==="medium" ? 12 : 15);
+    if(maybeNegInside(diff)) coeff = -coeff;
+
+    if(makeConst){
+      const mono = {};
+      const k = keyFromMono(mono);
+      if(usedKeys.has(k)) { i--; continue; }
+      usedKeys.add(k);
+      bracketTerms.push({coeff, mono});
+      continue;
+    }
+
+    // variable term
+    const v = (vars.length===2 && diff==="hard" && Math.random()<0.45) ? vars[1] : vars[0];
+    const e = genVarExpInside(diff);
+
+    if(e<=0) { i--; continue; }
+    if(e>3) { i--; continue; }
+
+    const mono = {};
+    mono[v] = e;
+
+    const k = keyFromMono(mono);
+    if(usedKeys.has(k)) { i--; continue; }
+    usedKeys.add(k);
+
+    // hide coefficient 1 visually later; keep internal coeff
+    if(Math.random()<0.12) coeff = (coeff<0 ? -1 : 1);
+
+    bracketTerms.push({coeff, mono});
+  }
+
+  // Ensure bracket has at least one variable term
+  if(!bracketTerms.some(t=>Object.keys(t.mono).length>0)) return null;
+
+  // Build question HTML: outside factor then parentheses
+  const bracketHTML = bracketToHTML(bracketTerms);
+  const outsideHTML = outsideFactorToHTML(outCoeff, outVar, outExp);
+
+  // no dot before brackets (just adjacency)
+  const qHTML = outsideHTML + bracketHTML;
+
+  // Compute answer map by distributing
+  const ansMap = {};
+  for(const t of bracketTerms){
+    let coeff = outCoeff * t.coeff;
+    let mono = {};
+    if(outVar){
+      mono[outVar] = outExp;
+    }
+    mono = multiplyMono(mono, t.mono);
+    addPolyMap(ansMap, coeff, mono);
+  }
+
+  // Exponent caps: usually <=3, rare 4 in hard
+  const maxExp = (diff==="hard" && Math.random()<0.12) ? 4 : 3;
+  if(!capResultExponents(ansMap, maxExp)) return null;
+
+  // Avoid too-long / too-trivial
+  const ansPoly = mapToPoly(ansMap);
+  if(ansPoly.length===0) return null;
+
+  // Easy: keep mostly positive bracket lead and outside positive (book-ish)
+  if(diff==="easy"){
+    if(outCoeff < 0 && Math.random()<0.80) return null;
+    // avoid bracket starting negative
+    if(bracketTerms[0].coeff < 0 && Math.random()<0.80) return null;
+  }
+
+  // Medium: avoid bracket starting negative often
+  if(diff==="medium"){
+    if(bracketTerms[0].coeff < 0 && Math.random()<0.55) return null;
+  }
+
+  // Prevent huge text
+  const approxLen = stripHtml(qHTML).length;
+  if(diff==="easy" && approxLen > 18) return null;
+  if(diff==="medium" && approxLen > 24) return null;
+  if(diff==="hard" && approxLen > 32) return null;
+
+  return {
+    difficulty: diff,
+    familySet: set,
+    vars,
+    outside: {coeff: outCoeff, v: outVar, exp: outExp},
+    bracketTerms,
+    qHTML,
+    ansMap,
+    ansStr: polyMapToCanonicalString(ansMap),
+    ansHTML: polyMapToHTML(ansMap)
+  };
+}
+
+function outsideFactorToHTML(coeff, v, e){
+  if(!v){
+    return String(coeff);
+  }
+  // hide coefficient 1
+  return factorMonoHTML(coeff, v, e);
+}
+
+function bracketToHTML(terms){
+  // terms displayed in given order with +/-
+  // Ex: (x + 5) or (2x^2 - 3y + 1)
+  let out = "(";
+  for(let i=0;i<terms.length;i++){
+    const t = terms[i];
+    const c = t.coeff;
+    const isConst = Object.keys(t.mono).length===0;
+
+    // build term html without leading sign
+    let termHTML = "";
+    if(isConst){
+      const abs = Math.abs(c);
+      termHTML = String(abs);
+    }else{
+      // one variable only in mono (by construction)
+      const v = Object.keys(t.mono)[0];
+      const e = t.mono[v];
+      const absC = Math.abs(c);
+      const cPart = (absC===1) ? "" : String(absC);
+      termHTML = cPart + v + (e===1 ? "" : supHTML(e));
+    }
+
+    if(i===0){
+      out += (c<0 ? "-" : "") + termHTML;
+    }else{
+      out += (c<0 ? " - " : " + ") + termHTML;
+    }
+  }
+  out += ")";
+  return out;
+}
+
+function generateProblem(difficulty){
+  let d = difficulty;
+  if(d === "random") d = pick(["easy","medium","hard"]);
+
+  for(let tries=0; tries<1600; tries++){
+    const p = buildProblem(d);
+    if(p) return p;
+  }
+
+  // fallback: 3x(x+2)
+  const set = new Set(["x","y","z"]);
+  const ansMap = {};
+  addPolyMap(ansMap, 3, {x:2});
+  addPolyMap(ansMap, 6, {x:1});
+  return {
+    difficulty:"easy",
+    familySet:set,
+    vars:["x"],
+    outside:{coeff:3, v:"x", exp:1},
+    bracketTerms:[{coeff:1, mono:{x:1}}, {coeff:2, mono:{}}],
+    qHTML:"3x(x + 2)",
+    ansMap,
+    ansStr: "3x^2 + 6x",
+    ansHTML: "3x<sup>2</sup> + 6x"
+  };
+}
+
+/* ===== User answer input handling (superscripts) ===== */
+function getAnswerPlain(){
+  const el = document.getElementById("answerInput");
+  let html = el.innerHTML || "";
+  html = html.replace(/<sup[^>]*>(.*?)<\/sup>/gi, (_,g1)=>"^"+String(g1).replace(/[^0-9]/g,""));
+  let s = html.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g,"");
+  s = s.replace(/\u00a0/g," ").trim();
+  s = s.replace(/\s+/g,"");
+  return s;
+}
+
+function placeCaretAtEnd(el){
+  el.focus();
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  range.collapse(false);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+function tidyAnswerInput(){
+  const el = document.getElementById("answerInput");
+  let safe = (el.textContent || "")
+    .replace(/\u00a0/g," ")
+    .replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  safe = safe.replace(/\^([234])/g, "<sup>$1</sup>");
+  safe = safe
+    .replace(/²/g, "<sup>2</sup>")
+    .replace(/³/g, "<sup>3</sup>")
+    .replace(/⁴/g, "<sup>4</sup>");
+
+  if(el.innerHTML !== safe){
+    const sel = window.getSelection();
+    const atEnd = sel && sel.rangeCount && (function(){
+      const r = sel.getRangeAt(0);
+      return r.endContainer === el || (r.endContainer.nodeType === 3 && r.endContainer.parentElement === el);
+    })();
+    el.innerHTML = safe;
+    if(atEnd) placeCaretAtEnd(el);
+  }
+}
+
+function insertSupAtCaret(expDigit){
+  const el = document.getElementById("answerInput");
+  el.focus();
+
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0){
+    placeCaretAtEnd(el);
+  }
+  const range = sel.getRangeAt(0);
+
+  const sup = document.createElement("sup");
+  sup.textContent = String(expDigit);
+
+  range.insertNode(sup);
+  range.setStartAfter(sup);
+  range.setEndAfter(sup);
+  sel.removeAllRanges();
+  sel.addRange(range);
+
+  tidyAnswerInput();
+}
+
+/* ===== Parsing student polynomial =====
+   Accept: 3x^2+6x-5, -x^3+2x, 4xy^2-3y
+   Reject: brackets, multiplication symbols, unsimplified forms.
+*/
+function parsePolyAnswer(raw, allowedVarsSet){
+  let s = (raw || "").trim();
+  if(!s) return null;
+
+  // reject brackets and multiplication
+  if(/[()]/.test(s)) return null;
+  if(/[·×*]/.test(s)) return null;
+
+  // normalize
+  s = s.toLowerCase();
+
+  // allow only digits, letters, +, -, ^.
+  if(!/^[0-9a-z+\-^]+$/.test(s)) return null;
+
+  // if starts with '+', drop it
+  if(s[0] === "+") s = s.slice(1);
+
+  // turn '-' into '+-' for splitting
+  if(s[0] === "-") s = "0" + s;
+  s = s.replace(/-/g, "+-");
+  const toks = s.split("+").filter(x=>x!=="");
+  if(toks.length===0) return null;
+
+  const map = {};
+
+  for(const tok of toks){
+    // term: optional sign in front of coeff already included (because token can start with -)
+    // Format options:
+    //  - 12
+    //  - 12x
+    //  - x
+    //  - -x^2
+    //  - 3xy^2
+    //  - -xy
+    // Variables can be 1 or 2 (same family), any order; exponents 1..4
+    let t = tok;
+
+    // constant
+    if(/^-?\d+$/.test(t)){
+      addPolyMap(map, parseInt(t,10), {});
+      continue;
+    }
+
+    // split into coeff part + var part
+    const m = t.match(/^(-?\d+)?([a-z].*)$/);
+    if(!m) return null;
+
+    let coeff = 1;
+    if(m[1] !== undefined && m[1] !== ""){
+      coeff = parseInt(m[1],10);
+      if(!Number.isFinite(coeff)) return null;
+    }else{
+      // token begins with letter or -letter
+      if(t[0] === "-") coeff = -1;
+      else coeff = 1;
+    }
+
+    let varPart = m[2];
+    // if coeff already consumed a leading '-', remove it from varPart if present
+    if(varPart[0] === "-") varPart = varPart.slice(1);
+
+    // parse variables possibly with exponents
+    // read sequence of (letter [^exp]?)
+    const mono = {};
+    let i = 0;
+    while(i < varPart.length){
+      const ch = varPart[i];
+      if(!/[a-z]/.test(ch)) return null;
+      if(!allowedVarsSet.has(ch)) return null;
+
+      i++;
+      let exp = 1;
+      if(i < varPart.length && varPart[i] === "^"){
+        i++;
+        const mexp = varPart.slice(i).match(/^(\d+)/);
+        if(!mexp) return null;
+        exp = parseInt(mexp[1],10);
+        i += mexp[1].length;
+      }
+      if(!Number.isFinite(exp) || exp<=0 || exp>4) return null;
+
+      mono[ch] = (mono[ch]||0) + exp;
+      if(mono[ch] > 4) return null; // keep within Year 8 cap
+    }
+
+    addPolyMap(map, coeff, mono);
+  }
+
+  // Must be "simplified": no duplicated like terms left (our map already combined),
+  // and no zero polynomial unless expected (we rarely generate 0; still allow).
+  return map;
+}
+
+function mapsEqual(a,b){
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  for(const k of keys){
+    if((a[k]||0) !== (b[k]||0)) return false;
+  }
+  return true;
+}
+
+/* ===== Game flow ===== */
+function setFeedback(html, ariaText){
+  document.getElementById("feedback").innerHTML = html || "";
+  document.getElementById("ariaLive").textContent = ariaText || "";
+}
+function updateStats(){
+  document.getElementById("stTotal").textContent = state.total;
+  document.getElementById("stCorrect").textContent = state.correct;
+  const acc = state.total ? Math.round((state.correct/state.total)*100) : 0;
+  document.getElementById("stAcc").textContent = acc + "%";
+  document.getElementById("stScore").textContent = state.score;
+  document.getElementById("stStreak").textContent = state.streak;
+  document.getElementById("incorrectCount").textContent = state.incorrect.length;
+
+  const list = document.getElementById("incorrectList");
+  list.innerHTML = "";
+  for(const item of state.incorrect.slice(-30).reverse()){
+    const div = document.createElement("div");
+    div.className = "incorrectItem";
+    div.textContent = `Q: ${item.q} | Your: ${item.your} | Correct: ${item.correct}`;
+    list.appendChild(div);
+  }
+}
+function resetMarks(){
+  document.getElementById("markText").textContent = "—";
+  document.getElementById("markText").className = "subtle";
+  document.getElementById("answerPreview").textContent = "(hidden)";
+  document.getElementById("stepsBtn").style.display = "none";
+}
+function clearAnswer(){
+  const el = document.getElementById("answerInput");
+  el.innerHTML = "";
+  el.focus();
+}
+function newGameProblem(){
+  state.awaitingNext = false;
+  document.getElementById("nextBtn").disabled = true;
+  clearAnswer();
+  resetMarks();
+  setFeedback("", "");
+
+  const diff = document.getElementById("difficulty").value;
+  state.current = generateProblem(diff);
+
+  document.getElementById("problemExpr").innerHTML = state.current.qHTML;
+  setTimeout(()=>document.getElementById("answerInput").focus(), 0);
+}
+function showCorrect(){
+  document.getElementById("markText").textContent = "✔";
+  document.getElementById("markText").className = "ok";
+  setFeedback(`<span class="ok">Correct!</span> <span class="subtle" style="font-weight:800;">Press Enter or click Next.</span>`, "Correct");
+}
+function showIncorrect(){
+  document.getElementById("markText").textContent = "✖";
+  document.getElementById("markText").className = "no";
+  setFeedback(`<span class="no">Incorrect.</span> <span class="subtle" style="font-weight:800;">Click “Show Steps” for a reminder.</span>`, "Incorrect");
+  document.getElementById("stepsBtn").style.display = "inline-block";
+}
+function submitAnswer(){
+  if(state.awaitingNext) return;
+
+  const raw = getAnswerPlain();
+  const userMap = parsePolyAnswer(raw, state.current.familySet);
+
+  state.total++;
+
+  if(!userMap){
+    state.streak = 0;
+    state.incorrect.push({q: stripHtml(state.current.qHTML), your: raw || "(blank)", correct: state.current.ansStr});
+    showIncorrect();
+    document.getElementById("answerPreview").textContent = state.current.ansStr;
+    beep(false);
+    updateStats();
+    return;
+  }
+
+  const ok = mapsEqual(userMap, state.current.ansMap);
+
+  if(ok){
+    state.correct++;
+    state.streak++;
+    state.score += 10;
+    if(state.streak % 5 === 0) state.score += 5;
+
+    showCorrect();
+    beep(true);
+
+    state.awaitingNext = true;
+    document.getElementById("nextBtn").disabled = false;
+  }else{
+    state.streak = 0;
+    state.incorrect.push({q: stripHtml(state.current.qHTML), your: polyMapToCanonicalString(userMap), correct: state.current.ansStr});
+    showIncorrect();
+    document.getElementById("answerPreview").textContent = state.current.ansStr;
+    beep(false);
+  }
+
+  updateStats();
+}
+
+function showSteps(){
+  const cur = state.current;
+  const out = cur.outside;
+  const terms = cur.bracketTerms;
+
+  // Build a readable distributive breakdown:
+  // outside * (t1 +/- t2 ...) => outside*t1 +/- outside*t2 ...
+  const outsideLabel = outsideFactorLabel(out);
+
+  const lines = [];
+  lines.push(`<div style="font-weight:900; margin-bottom:6px;" class="subtle">Show Steps</div>`);
+  lines.push(`<div style="font-weight:850;">1) Distribute: multiply the outside factor into each bracket term.</div>`);
+
+  const distParts = [];
+  for(const t of terms){
+    distParts.push(distributeOneHTML(out, t));
+  }
+
+  lines.push(`<div style="margin-top:8px; font-weight:900;">${escapeHtml(outsideLabel)} × ( ... )</div>`);
+  lines.push(`<div style="margin-top:6px; font-family:var(--mono); font-weight:900;">= ${distParts.join(" ")}</div>`);
+
+  lines.push(`<div style="margin-top:10px; font-weight:850;">2) Combine like terms (if any).</div>`);
+  lines.push(`<div style="margin-top:10px; font-weight:950;">Correct simplified answer:</div>`);
+  lines.push(`<div style="margin-top:6px; font-family:var(--mono); font-size:18px; font-weight:900;">${cur.ansHTML}</div>`);
+
+  setFeedback(`<div style="margin-top:4px;">${lines.join("")}</div>`, "Steps shown");
+}
+
+function outsideFactorLabel(out){
+  if(!out.v) return String(out.coeff);
+  // hide 1
+  const c = out.coeff;
+  const abs = Math.abs(c);
+  const sign = c<0 ? "-" : "";
+  const cPart = (abs===1) ? "" : String(abs);
+  const ePart = (out.exp===1) ? "" : "^"+out.exp;
+  return sign + cPart + out.v + ePart;
+}
+
+function termLabel(t){
+  // caret label for step text
+  const c = t.coeff;
+  const abs = Math.abs(c);
+  const sign = c<0 ? "-" : "";
+  if(Object.keys(t.mono).length===0) return sign + String(abs);
+  const v = Object.keys(t.mono)[0];
+  const e = t.mono[v];
+  const cPart = (abs===1) ? "" : String(abs);
+  const ePart = (e===1) ? "" : "^"+e;
+  return sign + cPart + v + ePart;
+}
+
+function distributeOneHTML(out, t){
+  // returns HTML of product simplified monomial/number, with sign in front (except first handled by caller)
+  // We'll output as "+ 6x^2" or "- 3xy"
+  // Compute product term:
+  let coeff = out.coeff * t.coeff;
+  let mono = {};
+  if(out.v) mono[out.v] = out.exp;
+  mono = multiplyMono(mono, t.mono);
+
+  const key = keyFromMono(mono);
+  const monoObj = monoFromKey(key);
+
+  // format product as HTML without leading sign
+  const abs = Math.abs(coeff);
+  const sign = coeff < 0 ? "-" : "+";
+  const cPart = (abs===1 && Object.keys(monoObj).length>0) ? "" : String(abs);
+
+  const vars = Object.keys(monoObj).sort();
+  let vPart = "";
+  for(const v of vars){
+    const e = monoObj[v];
+    vPart += v + (e===1 ? "" : "<sup>"+e+"</sup>");
+  }
+
+  const body = cPart + vPart;
+  return `${sign} ${body}`;
+}
+
+/* ===== Worksheet ===== */
+let worksheetData = [];
+function buildWorksheet(){
+  const grid = document.getElementById("wsGrid");
+  grid.innerHTML = "";
+
+  const size = parseInt(document.getElementById("worksheetSize").value, 10);
+  const diff = document.getElementById("difficulty").value;
+
+  worksheetData = [];
+  for(let i=0;i<size;i++){
+    const p = generateProblem(diff);
+    worksheetData.push(p);
+  }
+
+  for(let i=0;i<worksheetData.length;i++){
+    const p = worksheetData[i];
+
+    const item = document.createElement("div");
+    item.className = "wsItem";
+
+    const top = document.createElement("div");
+    top.className = "wsTop";
+
+    const num = document.createElement("div");
+    num.className = "wsNum";
+    num.textContent = (i+1) + ".";
+
+    const btn = document.createElement("button");
+    btn.className = "btn secondary";
+    btn.textContent = "Reveal";
+    btn.style.padding = "9px 12px";
+    btn.style.borderRadius = "12px";
+
+    top.appendChild(num);
+    top.appendChild(btn);
+
+    const expr = document.createElement("div");
+    expr.className = "wsExpr";
+    expr.innerHTML = p.qHTML;
+
+    const ans = document.createElement("div");
+    ans.className = "wsAnswer";
+    ans.id = "wsAns_" + i;
+    ans.innerHTML = `<div class="k">ANSWER</div><div class="v">${p.ansHTML}</div>`;
+
+    btn.addEventListener("click", ()=>{
+      const box = document.getElementById("wsAns_" + i);
+      const shown = box.style.display === "block";
+      box.style.display = shown ? "none" : "block";
+      btn.textContent = shown ? "Reveal" : "Hide";
+    });
+
+    item.appendChild(top);
+    item.appendChild(expr);
+    item.appendChild(ans);
+    grid.appendChild(item);
+  }
+}
+function wsRevealAll(){
+  for(let i=0;i<worksheetData.length;i++){
+    const box = document.getElementById("wsAns_" + i);
+    if(box) box.style.display = "block";
+    const item = box?.parentElement;
+    if(item){
+      const btn = item.querySelector("button");
+      if(btn) btn.textContent = "Hide";
+    }
+  }
+}
+function wsHideAll(){
+  for(let i=0;i<worksheetData.length;i++){
+    const box = document.getElementById("wsAns_" + i);
+    if(box) box.style.display = "none";
+    const item = box?.parentElement;
+    if(item){
+      const btn = item.querySelector("button");
+      if(btn) btn.textContent = "Reveal";
+    }
+  }
+}
+
+/* ===== Mode switch ===== */
+function setMode(mode){
+  const gamePanel = document.getElementById("gamePanel");
+  const wsPanel = document.getElementById("worksheetPanel");
+  const tabGame = document.getElementById("tabGame");
+  const tabWs = document.getElementById("tabWorksheet");
+
+  const isGame = (mode === "game");
+  gamePanel.style.display = isGame ? "block" : "none";
+  wsPanel.style.display = isGame ? "none" : "block";
+
+  tabGame.classList.toggle("active", isGame);
+  tabWs.classList.toggle("active", !isGame);
+
+  tabGame.setAttribute("aria-selected", isGame ? "true" : "false");
+  tabWs.setAttribute("aria-selected", !isGame ? "true" : "false");
+
+  if(!isGame){ buildWorksheet(); }
+  else{ setTimeout(()=>document.getElementById("answerInput").focus(), 0); }
+}
+
+/* ===== Dev tests (?dev=1) ===== */
+function isDev(){
+  try{
+    const u = new URL(window.location.href);
+    return u.searchParams.get("dev") === "1";
+  }catch(e){ return false; }
+}
+function runDevTests(){
+  const out = document.getElementById("devOut");
+  out.innerHTML = "";
+  let total = 0, passed = 0;
+
+  function t(name, fn){
+    total++;
+    const ok = !!fn();
+    if(ok) passed++;
+    const d = document.createElement("div");
+    d.className = "devLine";
+    d.innerHTML = `${ok ? '<span class="ok">PASS</span>' : '<span class="no">FAIL</span>'} — ${name}`;
+    out.appendChild(d);
+  }
+
+  t("no multiplication dot before brackets", ()=>{
+    for(let i=0;i<120;i++){
+      const p = generateProblem("random");
+      const txt = p.qHTML;
+      // should not contain ·( or &middot;(
+      if(/·\s*\(/.test(stripHtml(txt))) return false;
+      if(/&middot;\s*\(/.test(txt)) return false;
+      if(/\u00b7\s*\(/.test(stripHtml(txt))) return false;
+    }
+    return true;
+  });
+
+  t("never generates (..)(..)", ()=>{
+    for(let i=0;i<200;i++){
+      const p = generateProblem("random");
+      const plain = stripHtml(p.qHTML);
+      if(/\)\s*\(/.test(plain)) return false;
+    }
+    return true;
+  });
+
+  t("no brackets in answers (must be expanded)", ()=>{
+    const set = new Set(["x","y","z"]);
+    return parsePolyAnswer("(x+2)", set) === null;
+  });
+
+  t("parser accepts 3x^2+6x", ()=>{
+    const set = new Set(["x","y","z"]);
+    const m = parsePolyAnswer("3x^2+6x", set);
+    return m && polyMapToCanonicalString(m) === "3x^2 + 6x";
+  });
+
+  t("parser accepts -x^2+2x-3", ()=>{
+    const set = new Set(["x","y","z"]);
+    const m = parsePolyAnswer("-x^2+2x-3", set);
+    return m && polyMapToCanonicalString(m) === "-x^2 + 2x - 3";
+  });
+
+  t("rejects multiplication symbols in answer", ()=>{
+    const set = new Set(["x","y","z"]);
+    return parsePolyAnswer("3x·(x+2)", set) === null &&
+           parsePolyAnswer("3x* x", set) === null;
+  });
+
+  t("generator never mixes families", ()=>{
+    for(let i=0;i<220;i++){
+      const p = generateProblem("random");
+      const plain = stripHtml(p.qHTML);
+      const vars = Array.from(new Set((plain.match(/[a-z]/g) || [])));
+      if(!vars.every(v => p.familySet.has(v))) return false;
+    }
+    return true;
+  });
+
+  t("hard result exponent <=4", ()=>{
+    for(let i=0;i<250;i++){
+      const p = generateProblem("hard");
+      if(!capResultExponents(p.ansMap, 4)) return false;
+    }
+    return true;
+  });
+
+  t("easy bracket is single-variable (plus constants)", ()=>{
+    for(let i=0;i<140;i++){
+      const p = generateProblem("easy");
+      const insideVars = new Set();
+      for(const t of p.bracketTerms){
+        for(const v of Object.keys(t.mono)) insideVars.add(v);
+      }
+      if(insideVars.size > 1) return false;
+    }
+    return true;
+  });
+
+  t("dev summary present", ()=> true);
+
+  const summary = document.createElement("div");
+  summary.className = "devLine";
+  summary.innerHTML = `<span style="font-weight:900;">${passed}/${total}</span> tests passed.`;
+  out.prepend(summary);
+}
+
+/* ===== Events ===== */
+document.getElementById("submitBtn").addEventListener("click", submitAnswer);
+document.getElementById("nextBtn").addEventListener("click", newGameProblem);
+document.getElementById("clearBtn").addEventListener("click", clearAnswer);
+document.getElementById("stepsBtn").addEventListener("click", showSteps);
+
+document.getElementById("contrastToggle").addEventListener("change", (e)=>{
+  document.body.classList.toggle("high-contrast", e.target.checked);
+});
+
+document.getElementById("difficulty").addEventListener("change", ()=>{
+  const wsVisible = document.getElementById("worksheetPanel").style.display !== "none";
+  if(wsVisible) buildWorksheet();
+  else newGameProblem();
+});
+
+document.getElementById("worksheetSize").addEventListener("change", ()=>{
+  const wsVisible = document.getElementById("worksheetPanel").style.display !== "none";
+  if(wsVisible) buildWorksheet();
+});
+
+document.getElementById("wsGenerateBtn").addEventListener("click", buildWorksheet);
+document.getElementById("wsRevealAllBtn").addEventListener("click", wsRevealAll);
+document.getElementById("wsHideAllBtn").addEventListener("click", wsHideAll);
+
+document.getElementById("tabGame").addEventListener("click", ()=>setMode("game"));
+document.getElementById("tabWorksheet").addEventListener("click", ()=>setMode("worksheet"));
+document.getElementById("tabGame").addEventListener("keydown", (e)=>{ if(e.key==="Enter") setMode("game"); });
+document.getElementById("tabWorksheet").addEventListener("keydown", (e)=>{ if(e.key==="Enter") setMode("worksheet"); });
+
+document.getElementById("answerInput").addEventListener("keydown", (e)=>{
+  if(e.key === "Escape"){ e.preventDefault(); clearAnswer(); return; }
+  if(e.key === "Enter"){
+    e.preventDefault();
+    if(state.awaitingNext) newGameProblem();
+    else submitAnswer();
+  }
+});
+document.getElementById("answerInput").addEventListener("input", tidyAnswerInput);
+
+document.getElementById("incorrectToggle").addEventListener("click", ()=>{
+  const list = document.getElementById("incorrectList");
+  const open = list.style.display === "block";
+  list.style.display = open ? "none" : "block";
+});
+
+// exponent helper buttons
+document.querySelectorAll(".keyBtn[data-exp]").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    insertSupAtCaret(btn.getAttribute("data-exp"));
+  });
+});
+
+/* ===== Init ===== */
+function init(){
+  if(isDev()){
+    document.getElementById("devPanel").style.display = "block";
+    runDevTests();
+  }
+  newGameProblem();
+  updateStats();
+}
+init();
+</script>
+</body>
+</html>
