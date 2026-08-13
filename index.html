@@ -1,1408 +1,434 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Expressions With Exponents – Mr. McLean Math</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Expressions With Exponents — Mr. McLean Math</title>
 <style>
-  :root{
-    --bg:#f3f6ff;
-    --panel:#ffffff;
-    --text:#0f172a;
-    --muted:#64748b;
-    --border:#e2e8f0;
-    --shadow:0 14px 40px rgba(2,6,23,.10);
-    --accent:#2563eb;
-    --accent2:#7c3aed;
-    --good:#16a34a;
-    --bad:#dc2626;
-    --radius:18px;
-    --font: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  }
-
-  body{
-    margin:0;
-    font-family:var(--font);
-    background: radial-gradient(1200px 600px at 15% 0%, rgba(37,99,235,.18), transparent 60%),
-                radial-gradient(1000px 700px at 90% 10%, rgba(124,58,237,.16), transparent 55%),
-                var(--bg);
-    color:var(--text);
-  }
-
-  body.high-contrast{ background:#000; color:#fff; }
-  body.high-contrast .panel{ background:#0b0b0b; border-color:#2a2a2a; }
-  body.high-contrast .chip, body.high-contrast select, body.high-contrast .ansBox{
-    background:#0b0b0b; color:#fff; border-color:#2a2a2a;
-  }
-  body.high-contrast .subtle{ color:#d1d5db; }
-  body.high-contrast .divider{ background:#2a2a2a; }
-  body.high-contrast .btn.secondary{ background:#111827; border-color:#2a2a2a; color:#fff; }
-  body.high-contrast .btn.ghost{ background:transparent; border-color:#2a2a2a; color:#fff; }
-  body.high-contrast .statCard{ background:#0b0b0b; border-color:#2a2a2a; }
-  body.high-contrast .incorrectWrap{ background:#0b0b0b; border-color:#2a2a2a; }
-  body.high-contrast .incorrectHead{ background:#111827; }
-  body.high-contrast .wsItem{ background:#0b0b0b; border-color:#2a2a2a; }
-  body.high-contrast .wsAnswer{ background:#0b1220; border-color:#2a2a2a; }
-  body.high-contrast .keyBtn{ background:#0b0b0b; color:#fff; border-color:#2a2a2a; }
-
-  .wrap{ max-width:1000px; margin:0 auto; padding:22px 16px 28px; }
-  .topbar{ display:flex; gap:14px; align-items:stretch; flex-wrap:wrap; margin-bottom:14px; }
-
-  .brand{
-    flex: 1 1 320px;
-    padding:18px 18px;
-    border-radius:var(--radius);
-    background: linear-gradient(135deg, rgba(37,99,235,.95), rgba(124,58,237,.92));
-    color:#fff;
-    box-shadow: var(--shadow);
-  }
-  .brand h1{ margin:0 0 6px; font-size:22px; letter-spacing:.2px; }
-  .brand .sub{ margin:0; opacity:.9; font-size:14px; line-height:1.2; }
-
-  .panel{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); }
-  .controls{ flex: 2 1 520px; padding:14px 14px; }
-  .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-
-  label.inline{
-    display:flex; gap:8px; align-items:center;
-    padding:10px 12px;
-    border:1px solid var(--border);
-    border-radius:14px;
-    background:#fff;
-  }
-  body.high-contrast label.inline{ background:#0b0b0b; }
-
-  select{
-    font-size:16px; padding:10px 12px;
-    border-radius:14px; border:1px solid var(--border);
-    background:#fff; color:var(--text); outline:none;
-  }
-  select:focus{
-    border-color: rgba(37,99,235,.7);
-    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
-  }
-
-  .tabs{ display:flex; gap:8px; margin-top:10px; }
-  .chip{
-    border:1px solid var(--border);
-    background:#fff;
-    border-radius:999px;
-    padding:10px 12px;
-    cursor:pointer;
-    user-select:none;
-    font-weight:650;
-  }
-  .chip.active{
-    border-color: rgba(37,99,235,.45);
-    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
-  }
-
-  .main{ display:grid; grid-template-columns: 1fr; gap:14px; margin-top:14px; }
-  .game{ padding:18px; }
-  .worksheet{ padding:18px; }
-
-  .divider{ height:1px; background:var(--border); margin:14px 0; }
-
-  .problemBox{
-    border:1px solid var(--border);
-    background: linear-gradient(180deg, rgba(37,99,235,.06), rgba(124,58,237,.04));
-    border-radius: var(--radius);
-    padding:18px;
-  }
-
-  .problemTitle{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
-  .problemTitle .label{ font-weight:750; font-size:14px; letter-spacing:.2px; color: var(--muted); }
-
-  .bigExpr{
-    margin-top:8px;
-    font-size:34px;
-    font-weight:800;
-    letter-spacing:.3px;
-    line-height:1.15;
-    word-break:break-word;
-  }
-  .bigExpr sup{
-    font-size:.58em;
-    vertical-align: super;
-    font-weight:900;
-    line-height:0;
-  }
-
-  .subtle{ color:var(--muted); font-size:14px; }
-
-  .btn{
-    border:none;
-    padding:11px 14px;
-    border-radius:14px;
-    font-weight:750;
-    font-size:16px;
-    cursor:pointer;
-    background:var(--accent);
-    color:#fff;
-  }
-  .btn:disabled{ opacity:.45; cursor:not-allowed; }
-  .btn.secondary{ background:#fff; color:var(--text); border:1px solid var(--border); }
-  .btn.ghost{ background:transparent; color:var(--text); border:1px solid var(--border); }
-
-  .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
-
-  .statusRow{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:12px; }
-
-  .badge{
-    display:inline-flex; gap:8px; align-items:center;
-    padding:8px 10px;
-    border-radius:999px;
-    border:1px solid var(--border);
-    background:#fff;
-    font-weight:700;
-    font-size:14px;
-  }
-
-  .ok{ color:var(--good); }
-  .no{ color:var(--bad); }
-
-  .feedback{ min-height:28px; font-size:18px; font-weight:800; margin-top:10px; }
-
-  .aria-live{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-
-  .stats{ margin-top:10px; display:flex; gap:10px; flex-wrap:wrap; }
-
-  .statCard{
-    flex:1 1 160px;
-    border:1px solid var(--border);
-    border-radius:16px;
-    padding:10px 12px;
-    background:#fff;
-  }
-  .statCard .k{ font-size:12px; color:var(--muted); font-weight:700; }
-  .statCard .v{ font-size:20px; font-weight:850; margin-top:2px; }
-
-  .incorrectWrap{
-    margin-top:12px;
-    border:1px solid var(--border);
-    border-radius:16px;
-    overflow:hidden;
-    background:#fff;
-  }
-  .incorrectHead{
-    padding:10px 12px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    cursor:pointer;
-    user-select:none;
-    background: rgba(100,116,139,.06);
-    font-weight:800;
-  }
-  .incorrectList{ padding:10px 12px; display:none; }
-  .incorrectItem{ font-family:var(--mono); font-size:13px; margin:6px 0; }
-
-  .ansWrap{ display:flex; flex-direction:column; gap:8px; }
-  .ansBox{
-    font-size:18px;
-    font-weight:850;
-    padding:12px 12px;
-    border-radius:14px;
-    border:1px solid var(--border);
-    background:#fff;
-    color:var(--text);
-    outline:none;
-    min-height:46px;
-    line-height:1.25;
-    white-space:pre-wrap;
-    word-break:break-word;
-  }
-  .ansBox:focus{
-    border-color: rgba(37,99,235,.7);
-    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
-  }
-  .ansBox sup{
-    font-size:.70em;
-    vertical-align: super;
-    font-weight:900;
-    line-height:0;
-  }
-
-  .keyRow{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  .keyLabel{ font-weight:900; color:var(--muted); font-size:12px; letter-spacing:.2px; }
-  .keyBtn{
-    border:1px solid var(--border);
-    background:#fff;
-    color:var(--text);
-    border-radius:12px;
-    padding:8px 10px;
-    font-weight:900;
-    cursor:pointer;
-    user-select:none;
-  }
-  .keyBtn:active{ transform: translateY(1px); }
-  .keyBtn sup{ font-size:.70em; vertical-align:super; }
-
-  .wsHeader{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-bottom:12px;
-  }
-  .wsTitle{ margin:0; font-size:18px; font-weight:900; }
-  .wsInstruction{ margin:6px 0 0; color:var(--muted); font-weight:700; }
-
-  .wsTools{ display:flex; gap:10px; flex-wrap:wrap; }
-
-  .wsGrid{ display:grid; grid-template-columns: 1fr; gap:10px; }
-  @media (min-width: 860px){ .wsGrid{ grid-template-columns: 1fr 1fr; } }
-
-  .wsItem{
-    border:1px solid var(--border);
-    border-radius:16px;
-    background:#fff;
-    padding:12px 12px;
-  }
-  .wsTop{ display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:8px; }
-  .wsNum{ font-weight:900; color:var(--muted); }
-  .wsExpr{ font-size:22px; font-weight:900; line-height:1.2; word-break:break-word; }
-  .wsExpr sup{ font-size:.60em; vertical-align:super; font-weight:900; line-height:0; }
-  .wsAnswer{
-    margin-top:10px;
-    padding:10px 10px;
-    border-radius:14px;
-    border:1px dashed rgba(37,99,235,.45);
-    background: rgba(37,99,235,.06);
-    display:none;
-  }
-  .wsAnswer .k{ font-weight:900; color:var(--muted); font-size:12px; letter-spacing:.2px; }
-  .wsAnswer .v{ margin-top:4px; font-family:var(--mono); font-size:16px; font-weight:900; }
-  .wsAnswer sup{ font-size:.70em; vertical-align:super; font-weight:900; line-height:0; }
-
-  .smallNote{ font-size:13px; color:var(--muted); margin-top:10px; font-weight:650; }
-  .footer{ text-align:center; margin-top:14px; font-size:13px; color:var(--muted); font-weight:700; }
-
-  .devPanel{
-    margin-top:12px;
-    border:1px dashed rgba(124,58,237,.55);
-    background: rgba(124,58,237,.06);
-    border-radius:16px;
-    padding:12px;
-    display:none;
-  }
-  .devPanel .title{ font-weight:900; color:var(--muted); margin-bottom:8px; }
-  .devLine{ font-family:var(--mono); font-size:13px; margin:6px 0; }
-
-  @media print{
-    .topbar, #gamePanel, .footer, .smallNote, .devPanel{ display:none !important; }
-    body{ background:#fff !important; }
-    .panel{ box-shadow:none !important; }
-    .wsExpr{ font-size:18px; }
-  }
+:root{
+  --bg:#f5f6f8;--panel:#fff;--text:#202124;--muted:#666b73;--border:#d9dde3;
+  --accent:#1976d2;--accent-soft:#e8f1fb;--good:#247a3b;--bad:#b3261e;--focus:#f5b400;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
+body.high-contrast{
+  --bg:#000;--panel:#090909;--text:#fff;--muted:#ddd;--border:#777;
+  --accent:#00d7ff;--accent-soft:#111;--good:#68ff8b;--bad:#ff7474;--focus:#ffea00;
+}
+.app{max-width:920px;margin:0 auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:clamp(28px,5vw,36px)}
+.mode-buttons,.toolbar,.difficulty,.ws-controls,.key-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toolbar{justify-content:space-between;margin-bottom:14px}
+button,select,input{font:inherit}
+button,select{border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--text);padding:9px 13px}
+button{cursor:pointer;font-weight:650}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button[aria-pressed="true"],button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
+.practice{display:grid;gap:15px}
+.expression{font-size:clamp(28px,5vw,38px);font-weight:800;text-align:center;padding:20px 10px;background:var(--accent-soft);border-radius:13px;word-break:break-word}
+.expression sup,.ws-expression sup{font-size:.62em;vertical-align:super;line-height:0}
+.note{text-align:center;color:var(--muted);font-size:14px}
+.answer-wrap{display:grid;gap:8px;justify-items:center}
+input[type="text"]{
+  width:min(420px,100%);font-size:20px;text-align:center;padding:10px 11px;
+  border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--text)
+}
+.key-row{justify-content:center}.key-row button{padding:6px 10px}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.feedback{min-height:28px;text-align:center;font-size:18px;font-weight:700}
+.feedback.correct{color:var(--good)}.feedback.incorrect{color:var(--bad)}
+.steps{max-width:700px;width:100%;margin:0 auto;background:var(--accent-soft);border:1px solid var(--border);border-radius:11px;padding:11px 13px;white-space:pre-line}
+.stats{display:flex;justify-content:center;gap:20px;color:var(--muted);font-size:15px}
+.worksheet{display:none}
+.ws-controls{margin-bottom:14px}
+.ws-list{display:grid;gap:12px}
+.ws-item{border:1px solid var(--border);border-radius:11px;padding:11px 12px;break-inside:avoid}
+.ws-expression{font-size:19px;font-weight:700}
+.ws-answer{display:none;margin-top:7px;color:var(--good);font-weight:700}
+.ws-reveal{margin-top:7px;padding:6px 10px;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+@media(max-width:620px){
+  .app{padding:13px}.panel{padding:14px}.answer-row{align-items:stretch}
+  input[type="text"],.answer-row button{width:100%}
+}
+@media print{
+  header,.toolbar,footer,.ws-controls,.ws-reveal{display:none!important}
+  body{background:#fff;color:#000}.app{max-width:none;padding:0}.panel{border:0;padding:0;background:#fff}
+  .worksheet{display:block!important}.ws-answer{display:none!important}
+}
 </style>
 </head>
-
 <body>
-<div class="wrap">
+<div class="app">
+<header>
+  <h1>Expressions With Exponents</h1>
+  <div class="mode-buttons" role="group" aria-label="Mode">
+    <button id="practiceBtn" aria-pressed="true">Practice</button>
+    <button id="worksheetBtn" aria-pressed="false">Worksheet</button>
+  </div>
+</header>
 
-  <div class="topbar">
-    <div class="brand">
-      <h1>Expressions With Exponents</h1>
-      <p class="sub">Multiply and simplify expressions with parentheses. Free input + Worksheet mode.</p>
-    </div>
+<div class="toolbar">
+  <div class="difficulty" id="difficulty" role="group" aria-label="Difficulty">
+    <button data-diff="foundation" aria-pressed="true">Foundation</button>
+    <button data-diff="core" aria-pressed="false">Core</button>
+    <button data-diff="challenge" aria-pressed="false">Challenge</button>
+  </div>
+  <button id="contrastBtn" aria-pressed="false">High contrast</button>
+</div>
 
-    <div class="panel controls">
-      <div class="row">
-        <div class="row">
-          <span class="subtle" style="font-weight:800;">Difficulty</span>
-          <select id="difficulty" aria-label="Difficulty">
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-            <option value="random">Random</option>
-          </select>
-        </div>
+<section id="practice" class="panel practice">
+  <div class="note">Expand and simplify.</div>
+  <div id="expression" class="expression" aria-live="polite"></div>
 
-        <div class="row">
-          <span class="subtle" style="font-weight:800;">Worksheet size</span>
-          <select id="worksheetSize" aria-label="Worksheet size">
-            <option value="5">5</option>
-            <option value="10">10</option>
-            <option value="15">15</option>
-          </select>
-        </div>
-
-        <label class="inline">
-          <input type="checkbox" id="soundToggle" checked />
-          <span style="font-weight:800;">Sound</span>
-        </label>
-
-        <label class="inline">
-          <input type="checkbox" id="contrastToggle" />
-          <span style="font-weight:800;">High contrast</span>
-        </label>
-      </div>
-
-      <div class="tabs" role="tablist" aria-label="Mode tabs">
-        <div class="chip active" id="tabGame" role="tab" tabindex="0" aria-selected="true">Game Mode</div>
-        <div class="chip" id="tabWorksheet" role="tab" tabindex="0" aria-selected="false">Worksheet Mode</div>
-      </div>
+  <div class="answer-wrap">
+    <input id="answer" type="text" autocomplete="off" spellcheck="false" placeholder="Example: 6x^2 + 3x" aria-label="Your expanded and simplified answer">
+    <div class="key-row" aria-label="Exponent helpers">
+      <span class="note">Exponent:</span>
+      <button type="button" data-exp="2">²</button>
+      <button type="button" data-exp="3">³</button>
+      <button type="button" data-exp="4">⁴</button>
     </div>
   </div>
 
-  <div class="main">
-
-    <div class="panel game" id="gamePanel">
-      <div class="problemBox">
-        <div class="problemTitle">
-          <div>
-            <div class="label">Multiply and simplify</div>
-            <div class="bigExpr" id="problemExpr">...</div>
-          </div>
-          <div style="text-align:right;">
-            <div class="smallNote" style="margin-top:8px;">
-              Enter = Submit (or Next after Correct). Esc = Clear.
-            </div>
-          </div>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="row" style="align-items:flex-end;">
-          <div style="flex:1 1 340px;">
-            <div class="subtle" style="font-weight:900; margin-bottom:6px;">Your answer</div>
-
-            <div class="ansWrap">
-              <div class="keyRow" aria-label="Exponent helpers">
-                <span class="keyLabel">Exponent buttons:</span>
-                <button class="keyBtn" type="button" data-exp="2">^<sup>2</sup></button>
-                <button class="keyBtn" type="button" data-exp="3">^<sup>3</sup></button>
-                <button class="keyBtn" type="button" data-exp="4">^<sup>4</sup></button>
-                <span class="subtle" style="font-weight:800;">(You can also type ^2, ^3, ^4)</span>
-              </div>
-
-              <div id="answerInput" class="ansBox" contenteditable="true" role="textbox"
-                   aria-label="Answer input" spellcheck="false" autocomplete="off"
-                   data-placeholder="Example: 6x^2 + 3x"></div>
-            </div>
-          </div>
-
-          <div class="actions">
-            <button class="btn" id="submitBtn">Submit</button>
-            <button class="btn secondary" id="nextBtn" disabled>Next</button>
-            <button class="btn ghost" id="clearBtn">Clear</button>
-            <button class="btn secondary" id="stepsBtn" style="display:none;">Show Steps</button>
-          </div>
-        </div>
-
-        <div class="feedback" id="feedback" aria-live="polite"></div>
-        <div class="aria-live" id="ariaLive" aria-live="polite"></div>
-
-        <div class="statusRow">
-          <div class="badge"><span>✔/✖</span><span id="markText" class="subtle" style="font-weight:900;">—</span></div>
-          <div class="badge"><span>Answer</span><span id="answerPreview" class="subtle" style="font-weight:900;">(hidden)</span></div>
-        </div>
-      </div>
-
-      <div class="stats">
-        <div class="statCard"><div class="k">Total</div><div class="v" id="stTotal">0</div></div>
-        <div class="statCard"><div class="k">Correct</div><div class="v" id="stCorrect">0</div></div>
-        <div class="statCard"><div class="k">Accuracy</div><div class="v" id="stAcc">0%</div></div>
-        <div class="statCard"><div class="k">Score</div><div class="v" id="stScore">0</div></div>
-        <div class="statCard"><div class="k">Streak</div><div class="v" id="stStreak">0</div></div>
-      </div>
-
-      <div class="incorrectWrap">
-        <div class="incorrectHead" id="incorrectToggle">
-          <span>Incorrect list</span>
-          <span class="subtle" id="incorrectCount">0</span>
-        </div>
-        <div class="incorrectList" id="incorrectList"></div>
-      </div>
-
-      <div class="devPanel" id="devPanel">
-        <div class="title">Developer tests (?dev=1)</div>
-        <div id="devOut"></div>
-      </div>
-    </div>
-
-    <div class="panel worksheet" id="worksheetPanel" style="display:none;">
-      <div class="wsHeader">
-        <div>
-          <h2 class="wsTitle">Worksheet</h2>
-          <p class="wsInstruction">Multiply and simplify each expression. Click Reveal to check your answer.</p>
-        </div>
-        <div class="wsTools">
-          <button class="btn secondary" id="wsGenerateBtn">Generate</button>
-          <button class="btn secondary" id="wsRevealAllBtn">Reveal All</button>
-          <button class="btn ghost" id="wsHideAllBtn">Hide All</button>
-          <button class="btn secondary" onclick="window.print()">Print</button>
-        </div>
-      </div>
-
-      <div class="wsGrid" id="wsGrid"></div>
-
-      <div class="smallNote">
-        Tip: Worksheet updates instantly when you change difficulty or worksheet size.
-      </div>
-    </div>
-
+  <div class="answer-row">
+    <button id="check" class="primary">Check</button>
+    <button id="next" hidden>Next</button>
   </div>
 
-  <div class="footer">Created by Mr. McLean Math</div>
+  <div id="feedback" class="feedback" aria-live="polite"></div>
+  <button id="showSteps" hidden style="justify-self:center">Show steps</button>
+  <div id="steps" class="steps" hidden></div>
+
+  <div class="stats">
+    <span>Correct: <strong id="correctCount">0</strong></span>
+    <span>Incorrect: <strong id="incorrectCount">0</strong></span>
+  </div>
+</section>
+
+<section id="worksheet" class="panel worksheet">
+  <div class="ws-controls">
+    <label for="wsCount">Questions:</label>
+    <select id="wsCount">
+      <option value="5">5</option><option value="10" selected>10</option><option value="15">15</option>
+    </select>
+    <button id="generateWs">Generate</button>
+    <button id="revealAll">Reveal all</button>
+    <button id="hideAll">Hide all</button>
+    <button id="printWs">Print</button>
+  </div>
+  <div class="note" style="text-align:left;margin-bottom:14px">Expand and simplify each expression.</div>
+  <div id="wsList" class="ws-list"></div>
+</section>
+
+<footer>Created by Mr. McLean Math</footer>
 </div>
 
 <script>
-/* =========================================================
-   Expressions With Exponents (WITH BRACKETS)
-========================================================= */
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const FAMILIES=[["a","b","c"],["x","y","z"]];
+const state={mode:'practice',difficulty:'foundation',current:null,evaluated:false,correct:0,incorrect:0};
 
-const FAMILIES = [
-  ["a","b","c"],
-  ["x","y","z"]
-];
+function rint(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function pick(a){return a[rint(0,a.length-1)]}
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=rint(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+function sup(n){return `<sup>${n}</sup>`}
+function keyFromMono(m){const vars=Object.keys(m).filter(v=>m[v]>0).sort();return vars.length?vars.map(v=>v+"^"+m[v]).join("|"):"const"}
+function monoFromKey(k){if(k==="const")return {};const m={};for(const p of k.split("|")){const [v,e]=p.split("^");m[v]=Number(e)}return m}
+function addTerm(map,coeff,mono){const k=keyFromMono(mono);map[k]=(map[k]||0)+coeff;if(map[k]===0)delete map[k]}
+function multiplyMono(a,b){const out={};for(const v of new Set([...Object.keys(a),...Object.keys(b)])){const e=(a[v]||0)+(b[v]||0);if(e>0)out[v]=e}return out}
+function degree(m){return Object.values(m).reduce((s,x)=>s+x,0)}
 
-/* ===== Sound ===== */
-let audioCtx = null;
-function beep(ok){
-  if(!document.getElementById("soundToggle").checked) return;
-  try{
-    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.connect(g); g.connect(audioCtx.destination);
-    o.type = "sine";
-    o.frequency.value = ok ? 880 : 220;
-    g.gain.value = 0.08;
-    o.start();
-    setTimeout(()=>{ o.stop(); }, 120);
-  }catch(e){}
-}
-
-/* ===== State ===== */
-let state = { current:null, awaitingNext:false, score:0, total:0, correct:0, streak:0, incorrect:[] };
-
-/* ===== Util ===== */
-function rint(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
-function pick(arr){ return arr[rint(0,arr.length-1)]; }
-function shuffle(arr){
-  const a = arr.slice();
-  for(let i=a.length-1;i>0;i--){
-    const j = Math.floor(Math.random()*(i+1));
-    [a[i],a[j]]=[a[j],a[i]];
-  }
-  return a;
-}
-
-/* ===== Formatting ===== */
-function supHTML(n){ return "<sup>"+String(n)+"</sup>"; }
-
-function monoHTML(coeff, mono){
-  const sign = coeff < 0 ? "-" : "";
-  const cAbs = Math.abs(coeff);
-  const cPart = (cAbs === 1 && Object.keys(mono).length>0) ? "" : String(cAbs);
-
-  const vars = Object.keys(mono).sort();
-  let vPart = "";
-  for(const v of vars){
-    const e = mono[v];
-    if(e === 1) vPart += v;
-    else vPart += v + supHTML(e);
-  }
-  return sign + cPart + vPart;
-}
-
-function factorMonoHTML(coeff, v, e){
-  if(coeff === 1) return v + (e===1 ? "" : supHTML(e));
-  if(coeff === -1) return "-" + v + (e===1 ? "" : supHTML(e));
-  return String(coeff) + v + (e===1 ? "" : supHTML(e));
-}
-
-function polyToHTML(poly){
-  if(poly.length === 0) return "0";
-  let out = "";
-  for(let i=0;i<poly.length;i++){
-    const t = poly[i];
-    const c = t.coeff;
-    const term = monoHTML(c, t.mono);
-    if(i===0){
-      out += term;
-    }else{
-      if(c < 0) out += " - " + monoHTML(-c, t.mono);
-      else out += " + " + monoHTML(c, t.mono);
-    }
-  }
-  return out;
-}
-
-function stripHtml(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim(); }
-function escapeHtml(s){
-  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-}
-
-/* ===== Algebra core ===== */
-function keyFromMono(m){
-  const vars = Object.keys(m).filter(v=>m[v]>0).sort();
-  if(vars.length===0) return "const";
-  return vars.map(v=>v+"^"+m[v]).join("|");
-}
-function monoFromKey(k){
-  if(k==="const") return {};
-  const m = {};
-  const parts = k.split("|");
-  for(const p of parts){
-    const [v,e] = p.split("^");
-    m[v] = parseInt(e,10);
-  }
-  return m;
-}
-
-function addPolyMap(map, coeff, mono){
-  const k = keyFromMono(mono);
-  map[k] = (map[k]||0) + coeff;
-  if(map[k]===0) delete map[k];
-}
-
-function multiplyMono(m1, m2){
-  const out = {};
-  const keys = new Set([...Object.keys(m1), ...Object.keys(m2)]);
-  for(const v of keys){
-    const e = (m1[v]||0) + (m2[v]||0);
-    if(e>0) out[v]=e;
-  }
-  return out;
-}
-
-function mapToPoly(map){
-  const items = Object.keys(map).map(k=>({ key:k, coeff:map[k], mono: monoFromKey(k) }));
-  items.sort((a,b)=>{
-    const da = Object.values(a.mono).reduce((s,x)=>s+x,0);
-    const db = Object.values(b.mono).reduce((s,x)=>s+x,0);
-    if(db!==da) return db-da;
-    if(a.key < b.key) return -1;
-    if(a.key > b.key) return 1;
-    return 0;
+function mapToTerms(map){
+  return Object.keys(map).map(k=>({key:k,coeff:map[k],mono:monoFromKey(k)})).sort((a,b)=>{
+    const d=degree(b.mono)-degree(a.mono);if(d)return d;
+    return a.key.localeCompare(b.key);
   });
-  return items;
 }
-
-function polyMapToCanonicalString(map){
-  const poly = mapToPoly(map);
-  if(poly.length===0) return "0";
-  let out = "";
-  for(let i=0;i<poly.length;i++){
-    const t = poly[i];
-    const c = t.coeff;
-    const mono = t.mono;
-    const vars = Object.keys(mono).sort();
-    let vPart = "";
-    for(const v of vars){
-      const e = mono[v];
-      if(e===1) vPart += v;
-      else vPart += v + "^" + e;
-    }
-    const abs = Math.abs(c);
-    const cPart = (abs===1 && vPart!=="") ? "" : String(abs);
-    const term = cPart + vPart;
-
-    if(i===0){
-      out += (c<0 ? "-" : "") + term;
-    }else{
-      out += (c<0 ? " - " : " + ") + term;
-    }
-  }
+function monoHTML(coeff,mono){
+  const vars=Object.keys(mono).sort();
+  const abs=Math.abs(coeff),cp=(abs===1&&vars.length)?"":String(abs);
+  let vp="";for(const v of vars)vp+=v+(mono[v]===1?"":sup(mono[v]));
+  return (coeff<0?"-":"")+cp+vp;
+}
+function mapToHTML(map){
+  const t=mapToTerms(map);if(!t.length)return "0";
+  let out=monoHTML(t[0].coeff,t[0].mono);
+  for(let i=1;i<t.length;i++)out+=t[i].coeff<0?" - "+monoHTML(-t[i].coeff,t[i].mono):" + "+monoHTML(t[i].coeff,t[i].mono);
   return out;
 }
-
-function polyMapToHTML(map){
-  const poly = mapToPoly(map).map(t=>({coeff:t.coeff, mono:t.mono}));
-  return polyToHTML(poly);
+function mapToString(map){
+  return mapToHTML(map).replace(/<sup>(\d+)<\/sup>/g,"^$1");
 }
-
-function capResultExponents(map, maxExp){
-  for(const k of Object.keys(map)){
-    const mono = monoFromKey(k);
-    for(const v of Object.keys(mono)){
-      if(mono[v] > maxExp) return false;
+function factorHTML(coeff,v,e){
+  if(!v)return String(coeff);
+  const abs=Math.abs(coeff),cp=abs===1?"":String(abs);
+  return (coeff<0?"-":"")+cp+v+(e===1?"":sup(e));
+}
+function bracketHTML(terms){
+  let out="(";
+  terms.forEach((t,i)=>{
+    const vars=Object.keys(t.mono),isConst=!vars.length;
+    const abs=Math.abs(t.coeff);
+    let body;
+    if(isConst)body=String(abs);
+    else{
+      const v=vars[0],e=t.mono[v];
+      body=(abs===1?"":String(abs))+v+(e===1?"":sup(e));
     }
-  }
+    if(i===0)out+=(t.coeff<0?"-":"")+body;
+    else out+=(t.coeff<0?" - ":" + ")+body;
+  });
+  return out+")";
+}
+function capExponents(map,max){
+  for(const k of Object.keys(map)){for(const e of Object.values(monoFromKey(k)))if(e>max)return false}
   return true;
 }
 
-/* ===== Generator ===== */
-function pickFamily(){
-  const fam = pick(FAMILIES);
-  return { fam, set: new Set(fam) };
+function outsideCoeff(diff){return diff==="foundation"?rint(1,9):diff==="core"?rint(1,12):rint(1,20)}
+function negOutside(diff){return Math.random()<(diff==="foundation"?.08:diff==="core"?.28:.45)}
+function negInside(diff){return Math.random()<(diff==="foundation"?.18:diff==="core"?.35:.50)}
+function expOutside(diff){
+  if(diff==="foundation")return 1;
+  if(diff==="core")return Math.random()<.20?2:1;
+  const r=Math.random();return r<.55?1:r<.90?2:3;
 }
-
-function genOutsideCoeff(diff){
-  if(diff==="easy") return rint(1,9);
-  if(diff==="medium") return rint(1,12);
-  return rint(1,20);
-}
-function maybeNegOutside(diff){
-  if(diff==="easy") return Math.random() < 0.08;
-  if(diff==="medium") return Math.random() < 0.28;
-  return Math.random() < 0.45;
-}
-function maybeNegInside(diff){
-  if(diff==="easy") return Math.random() < 0.18;
-  if(diff==="medium") return Math.random() < 0.35;
-  return Math.random() < 0.50;
-}
-
-function genVarExpOutside(diff){
-  if(diff==="easy") return 1;
-  if(diff==="medium") return (Math.random()<0.20) ? 2 : 1;
-  const roll = Math.random();
-  if(roll<0.55) return 1;
-  if(roll<0.90) return 2;
-  return 3;
-}
-function genVarExpInside(diff){
-  if(diff==="easy") return 1;
-  if(diff==="medium") return (Math.random()<0.18) ? 2 : 1;
-  const roll = Math.random();
-  if(roll<0.65) return 1;
-  if(roll<0.93) return 2;
-  return 3;
+function expInside(diff){
+  if(diff==="foundation")return 1;
+  if(diff==="core")return Math.random()<.18?2:1;
+  const r=Math.random();return r<.65?1:r<.93?2:3;
 }
 
 function buildProblem(diff){
-  const { fam, set } = pickFamily();
+  const fam=pick(FAMILIES),familySet=new Set(fam);
+  const vars=diff==="challenge"&&Math.random()<.45?shuffle(fam).slice(0,2).sort():[pick(fam)];
 
-  let vars = [];
-  if(diff==="hard" && Math.random() < 0.45){
-    vars = shuffle(fam).slice(0,2).sort();
-  }else{
-    vars = [pick(fam)];
-  }
+  const outsideIsNumber=Math.random()<(diff==="foundation"?.10:.18);
+  let outCoeff=outsideCoeff(diff);if(negOutside(diff))outCoeff=-outCoeff;
+  let outVar=vars[0],outExp=expOutside(diff);
+  if(outsideIsNumber){outVar=null;outExp=0}
+  else if(vars.length===2&&Math.random()<.35)outVar=vars[1];
 
-  const outsideIsNumber = (diff!=="easy") ? (Math.random() < 0.18) : (Math.random() < 0.10);
-  let outCoeff = genOutsideCoeff(diff);
-  if(maybeNegOutside(diff)) outCoeff = -outCoeff;
-
-  let outVar = vars[0];
-  let outExp = genVarExpOutside(diff);
-
-  if(outsideIsNumber){
-    outVar = null;
-    outExp = 0;
-  }else{
-    if(vars.length===2 && Math.random()<0.35) outVar = vars[1];
-  }
-
-  const termCount = (diff==="hard" && Math.random()<0.22) ? 3 : 2;
-
-  const bracketTerms = [];
-  const usedKeys = new Set();
+  const termCount=diff==="challenge"&&Math.random()<.22?3:2;
+  const bracketTerms=[],used=new Set();
 
   for(let i=0;i<termCount;i++){
-    const allowConst = (diff!=="hard") ? (i===termCount-1) : (Math.random()<0.35);
-    const makeConst = allowConst && (Math.random() < (diff==="hard" ? 0.35 : 0.55));
+    const allowConst=diff!=="challenge"?i===termCount-1:Math.random()<.35;
+    const makeConst=allowConst&&Math.random()<(diff==="challenge"?.35:.55);
 
-    let coeff = rint(1, diff==="easy" ? 10 : diff==="medium" ? 12 : 15);
-    if(maybeNegInside(diff)) coeff = -coeff;
+    let coeff=rint(1,diff==="foundation"?10:diff==="core"?12:15);
+    if(negInside(diff))coeff=-coeff;
 
     if(makeConst){
-      const mono = {};
-      const k = keyFromMono(mono);
-      if(usedKeys.has(k)) { i--; continue; }
-      usedKeys.add(k);
-      bracketTerms.push({coeff, mono});
-      continue;
+      if(used.has("const")){i--;continue}
+      used.add("const");bracketTerms.push({coeff,mono:{}});continue;
     }
 
-    const v = (vars.length===2 && diff==="hard" && Math.random()<0.45) ? vars[1] : vars[0];
-    const e = genVarExpInside(diff);
-
-    if(e<=0) { i--; continue; }
-    if(e>3) { i--; continue; }
-
-    const mono = {};
-    mono[v] = e;
-
-    const k = keyFromMono(mono);
-    if(usedKeys.has(k)) { i--; continue; }
-    usedKeys.add(k);
-
-    if(Math.random()<0.12) coeff = (coeff<0 ? -1 : 1);
-
-    bracketTerms.push({coeff, mono});
+    const v=vars.length===2&&diff==="challenge"&&Math.random()<.45?vars[1]:vars[0];
+    const e=expInside(diff);
+    const mono={[v]:e},k=keyFromMono(mono);
+    if(used.has(k)){i--;continue}
+    used.add(k);
+    if(Math.random()<.12)coeff=coeff<0?-1:1;
+    bracketTerms.push({coeff,mono});
   }
 
-  if(!bracketTerms.some(t=>Object.keys(t.mono).length>0)) return null;
+  if(!bracketTerms.some(t=>Object.keys(t.mono).length))return null;
 
-  const bracketHTML = bracketToHTML(bracketTerms);
-  const outsideHTML = outsideFactorToHTML(outCoeff, outVar, outExp);
-  const qHTML = outsideHTML + bracketHTML;
-
-  const ansMap = {};
+  const ansMap={};
   for(const t of bracketTerms){
-    let coeff = outCoeff * t.coeff;
-    let mono = {};
-    if(outVar){
-      mono[outVar] = outExp;
-    }
-    mono = multiplyMono(mono, t.mono);
-    addPolyMap(ansMap, coeff, mono);
+    let mono={};
+    if(outVar)mono[outVar]=outExp;
+    mono=multiplyMono(mono,t.mono);
+    addTerm(ansMap,outCoeff*t.coeff,mono);
   }
 
-  const maxExp = (diff==="hard" && Math.random()<0.12) ? 4 : 3;
-  if(!capResultExponents(ansMap, maxExp)) return null;
+  const maxExp=diff==="challenge"&&Math.random()<.12?4:3;
+  if(!capExponents(ansMap,maxExp))return null;
+  if(!mapToTerms(ansMap).length)return null;
 
-  const ansPoly = mapToPoly(ansMap);
-  if(ansPoly.length===0) return null;
-
-  if(diff==="easy"){
-    if(outCoeff < 0 && Math.random()<0.80) return null;
-    if(bracketTerms[0].coeff < 0 && Math.random()<0.80) return null;
+  if(diff==="foundation"){
+    if(outCoeff<0&&Math.random()<.80)return null;
+    if(bracketTerms[0].coeff<0&&Math.random()<.80)return null;
   }
+  if(diff==="core"&&bracketTerms[0].coeff<0&&Math.random()<.55)return null;
 
-  if(diff==="medium"){
-    if(bracketTerms[0].coeff < 0 && Math.random()<0.55) return null;
-  }
+  const qHTML=factorHTML(outCoeff,outVar,outExp)+bracketHTML(bracketTerms);
+  const plain=qHTML.replace(/<[^>]+>/g,"");
+  if(plain.length>(diff==="foundation"?18:diff==="core"?24:32))return null;
 
-  const approxLen = stripHtml(qHTML).length;
-  if(diff==="easy" && approxLen > 18) return null;
-  if(diff==="medium" && approxLen > 24) return null;
-  if(diff==="hard" && approxLen > 32) return null;
-
-  return {
-    difficulty: diff,
-    familySet: set,
-    vars,
-    outside: {coeff: outCoeff, v: outVar, exp: outExp},
-    bracketTerms,
-    qHTML,
-    ansMap,
-    ansStr: polyMapToCanonicalString(ansMap),
-    ansHTML: polyMapToHTML(ansMap)
-  };
+  return {difficulty:diff,familySet,vars,outside:{coeff:outCoeff,v:outVar,exp:outExp},bracketTerms,qHTML,ansMap,ansStr:mapToString(ansMap),ansHTML:mapToHTML(ansMap)};
+}
+function generate(diff=state.difficulty){
+  for(let i=0;i<1600;i++){const p=buildProblem(diff);if(p)return p}
+  const set=new Set(["x","y","z"]),ansMap={};addTerm(ansMap,3,{x:2});addTerm(ansMap,6,{x:1});
+  return {difficulty:"foundation",familySet:set,vars:["x"],outside:{coeff:3,v:"x",exp:1},
+    bracketTerms:[{coeff:1,mono:{x:1}},{coeff:2,mono:{}}],qHTML:"3x(x + 2)",ansMap,ansStr:"3x^2 + 6x",ansHTML:"3x<sup>2</sup> + 6x"};
 }
 
-function outsideFactorToHTML(coeff, v, e){
-  if(!v) return String(coeff);
-  return factorMonoHTML(coeff, v, e);
-}
-
-function bracketToHTML(terms){
-  let out = "(";
-  for(let i=0;i<terms.length;i++){
-    const t = terms[i];
-    const c = t.coeff;
-    const isConst = Object.keys(t.mono).length===0;
-
-    let termHTML = "";
-    if(isConst){
-      const abs = Math.abs(c);
-      termHTML = String(abs);
-    }else{
-      const v = Object.keys(t.mono)[0];
-      const e = t.mono[v];
-      const absC = Math.abs(c);
-      const cPart = (absC===1) ? "" : String(absC);
-      termHTML = cPart + v + (e===1 ? "" : supHTML(e));
-    }
-
-    if(i===0){
-      out += (c<0 ? "-" : "") + termHTML;
-    }else{
-      out += (c<0 ? " - " : " + ") + termHTML;
-    }
-  }
-  out += ")";
-  return out;
-}
-
-function generateProblem(difficulty){
-  let d = difficulty;
-  if(d === "random") d = pick(["easy","medium","hard"]);
-
-  for(let tries=0; tries<1600; tries++){
-    const p = buildProblem(d);
-    if(p) return p;
-  }
-
-  const set = new Set(["x","y","z"]);
-  const ansMap = {};
-  addPolyMap(ansMap, 3, {x:2});
-  addPolyMap(ansMap, 6, {x:1});
-  return {
-    difficulty:"easy",
-    familySet:set,
-    vars:["x"],
-    outside:{coeff:3, v:"x", exp:1},
-    bracketTerms:[{coeff:1, mono:{x:1}}, {coeff:2, mono:{}}],
-    qHTML:"3x(x + 2)",
-    ansMap,
-    ansStr: "3x^2 + 6x",
-    ansHTML: "3x<sup>2</sup> + 6x"
-  };
-}
-
-/* ===== Input handling ===== */
-function serializeAnswerForDisplay(){
-  const el = document.getElementById("answerInput");
-
-  function walk(node){
-    if(node.nodeType === Node.TEXT_NODE){
-      return node.textContent || "";
-    }
-    if(node.nodeType !== Node.ELEMENT_NODE){
-      return "";
-    }
-
-    const tag = node.tagName.toLowerCase();
-
-    if(tag === "sup"){
-      const txt = node.textContent || "";
-      return "^" + txt.replace(/[^0-9]/g, "");
-    }
-
-    if(tag === "br"){
-      return "\n";
-    }
-
-    let out = "";
-    for(const child of node.childNodes){
-      out += walk(child);
-    }
-    return out;
-  }
-
-  let s = "";
-  for(const child of el.childNodes){
-    s += walk(child);
-  }
-  return s.replace(/\u00a0/g, " ");
-}
-
-function getAnswerPlain(){
-  return serializeAnswerForDisplay().replace(/\s+/g, "").trim();
-}
-
-function placeCaretAtEnd(el){
-  el.focus();
-  const range = document.createRange();
-  range.selectNodeContents(el);
-  range.collapse(false);
-  const sel = window.getSelection();
-  sel.removeAllRanges();
-  sel.addRange(range);
-}
-
-function caretStringToHtml(s){
-  return escapeHtml(String(s || ""))
-    .replace(/\^([234])/g, "<sup>$1</sup>")
-    .replace(/²/g, "<sup>2</sup>")
-    .replace(/³/g, "<sup>3</sup>")
-    .replace(/⁴/g, "<sup>4</sup>");
-}
-
-function tidyAnswerInput(){
-  const el = document.getElementById("answerInput");
-  const displayText = serializeAnswerForDisplay();
-  const safe = caretStringToHtml(displayText);
-
-  if(el.innerHTML !== safe){
-    el.innerHTML = safe;
-    placeCaretAtEnd(el);
-  }
-}
-
-function insertTextAtCaret(text){
-  const el = document.getElementById("answerInput");
-  el.focus();
-
-  let sel = window.getSelection();
-  if(!sel || sel.rangeCount === 0){
-    placeCaretAtEnd(el);
-    sel = window.getSelection();
-  }
-
-  const range = sel.getRangeAt(0);
-  range.deleteContents();
-  const node = document.createTextNode(text);
-  range.insertNode(node);
-
-  range.setStartAfter(node);
-  range.setEndAfter(node);
-  sel.removeAllRanges();
-  sel.addRange(range);
-}
-
-function insertSupAtCaret(expDigit){
-  insertTextAtCaret("^" + String(expDigit));
-  tidyAnswerInput();
-}
-
-/* ===== Parsing answer ===== */
-function parsePolyAnswer(raw, allowedVarsSet){
-  let s = (raw || "").trim();
-  if(!s) return null;
-
-  if(/[()]/.test(s)) return null;
-  if(/[·×*]/.test(s)) return null;
-
-  s = s.toLowerCase();
-
-  if(!/^[0-9a-z+\-^]+$/.test(s)) return null;
-
-  if(s[0] === "+") s = s.slice(1);
-
-  if(s[0] === "-") s = "0" + s;
-  s = s.replace(/-/g, "+-");
-  const toks = s.split("+").filter(x=>x!=="");
-  if(toks.length===0) return null;
-
-  const map = {};
+function normalizeSup(s){return String(s).replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4")}
+function parsePolynomial(raw,allowed){
+  let s=normalizeSup(raw).trim().replace(/\s+/g,"").toLowerCase();
+  if(!s)return null;
+  if(/[()·×*\/]/.test(s)||!/^[0-9a-z+\-^]+$/.test(s))return null;
+  if(s[0]==="+")s=s.slice(1);
+  if(s[0]==="-")s="0"+s;
+  s=s.replace(/-/g,"+-");
+  const toks=s.split("+").filter(Boolean);if(!toks.length)return null;
+  const map={};
 
   for(const tok of toks){
-    let t = tok;
+    if(/^-?\d+$/.test(tok)){addTerm(map,Number(tok),{});continue}
+    const m=tok.match(/^(-?\d+)?([a-z](?:\^\d+|[a-z])*)$/);
+    if(!m)return null;
+    let coeff=m[1]!==undefined?Number(m[1]):(tok.startsWith("-")?-1:1);
+    let part=m[2],mono={},i=0;
 
-    if(/^-?\d+$/.test(t)){
-      addPolyMap(map, parseInt(t,10), {});
-      continue;
-    }
-
-    const m = t.match(/^(-?\d+)?([a-z].*)$/);
-    if(!m) return null;
-
-    let coeff = 1;
-    if(m[1] !== undefined && m[1] !== ""){
-      coeff = parseInt(m[1],10);
-      if(!Number.isFinite(coeff)) return null;
-    }else{
-      if(t[0] === "-") coeff = -1;
-      else coeff = 1;
-    }
-
-    let varPart = m[2];
-    if(varPart[0] === "-") varPart = varPart.slice(1);
-
-    const mono = {};
-    let i = 0;
-    while(i < varPart.length){
-      const ch = varPart[i];
-      if(!/[a-z]/.test(ch)) return null;
-      if(!allowedVarsSet.has(ch)) return null;
-
-      i++;
-      let exp = 1;
-      if(i < varPart.length && varPart[i] === "^"){
-        i++;
-        const mexp = varPart.slice(i).match(/^(\d+)/);
-        if(!mexp) return null;
-        exp = parseInt(mexp[1],10);
-        i += mexp[1].length;
+    while(i<part.length){
+      const ch=part[i];if(!/[a-z]/.test(ch)||!allowed.has(ch))return null;i++;
+      let exp=1;
+      if(i<part.length&&part[i]==="^"){
+        i++;const mm=part.slice(i).match(/^(\d+)/);if(!mm)return null;
+        exp=Number(mm[1]);i+=mm[1].length;
       }
-      if(!Number.isFinite(exp) || exp<=0 || exp>4) return null;
-
-      mono[ch] = (mono[ch]||0) + exp;
-      if(mono[ch] > 4) return null;
+      if(!Number.isInteger(exp)||exp<=0||exp>4)return null;
+      mono[ch]=(mono[ch]||0)+exp;if(mono[ch]>4)return null;
     }
-
-    addPolyMap(map, coeff, mono);
+    addTerm(map,coeff,mono);
   }
-
   return map;
 }
-
 function mapsEqual(a,b){
-  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
-  for(const k of keys){
-    if((a[k]||0) !== (b[k]||0)) return false;
-  }
+  const keys=new Set([...Object.keys(a),...Object.keys(b)]);
+  for(const k of keys)if((a[k]||0)!==(b[k]||0))return false;
   return true;
 }
 
-/* ===== Game flow ===== */
-function setFeedback(html, ariaText){
-  document.getElementById("feedback").innerHTML = html || "";
-  document.getElementById("ariaLive").textContent = ariaText || "";
-}
-function updateStats(){
-  document.getElementById("stTotal").textContent = state.total;
-  document.getElementById("stCorrect").textContent = state.correct;
-  const acc = state.total ? Math.round((state.correct/state.total)*100) : 0;
-  document.getElementById("stAcc").textContent = acc + "%";
-  document.getElementById("stScore").textContent = state.score;
-  document.getElementById("stStreak").textContent = state.streak;
-  document.getElementById("incorrectCount").textContent = state.incorrect.length;
-
-  const list = document.getElementById("incorrectList");
-  list.innerHTML = "";
-  for(const item of state.incorrect.slice(-30).reverse()){
-    const div = document.createElement("div");
-    div.className = "incorrectItem";
-    div.textContent = `Q: ${item.q} | Your: ${item.your} | Correct: ${item.correct}`;
-    list.appendChild(div);
+function stepsText(p){
+  const out=factorHTML(p.outside.coeff,p.outside.v,p.outside.exp).replace(/<sup>(\d+)<\/sup>/g,"^$1");
+  const lines=["Multiply the factor outside the brackets by each term inside."];
+  for(const t of p.bracketTerms){
+    const term=mapToString({[keyFromMono(t.mono)]:t.coeff});
+    const prod={};let mono={};if(p.outside.v)mono[p.outside.v]=p.outside.exp;mono=multiplyMono(mono,t.mono);addTerm(prod,p.outside.coeff*t.coeff,mono);
+    lines.push(`${out} × ${term} = ${mapToString(prod)}`);
   }
+  lines.push("",`Simplified answer: ${p.ansStr}`);
+  return lines.join("\n");
 }
-function resetMarks(){
-  document.getElementById("markText").textContent = "—";
-  document.getElementById("markText").className = "subtle";
-  document.getElementById("answerPreview").textContent = "(hidden)";
-  document.getElementById("stepsBtn").style.display = "none";
-}
-function clearAnswer(){
-  const el = document.getElementById("answerInput");
-  el.innerHTML = "";
-  el.focus();
-}
-function newGameProblem(){
-  state.awaitingNext = false;
-  document.getElementById("nextBtn").disabled = true;
-  clearAnswer();
-  resetMarks();
-  setFeedback("", "");
 
-  const diff = document.getElementById("difficulty").value;
-  state.current = generateProblem(diff);
-
-  document.getElementById("problemExpr").innerHTML = state.current.qHTML;
-  setTimeout(()=>document.getElementById("answerInput").focus(), 0);
+function newQuestion(){
+  state.current=generate();state.evaluated=false;
+  $('#expression').innerHTML=state.current.qHTML;
+  $('#answer').value='';$('#answer').disabled=false;$('#check').disabled=false;$('#next').hidden=true;
+  $('#feedback').textContent='';$('#feedback').className='feedback';
+  $('#showSteps').hidden=true;$('#steps').hidden=true;$('#steps').textContent='';
+  $('#answer').focus();
 }
-function showCorrect(){
-  document.getElementById("markText").textContent = "✔";
-  document.getElementById("markText").className = "ok";
-  setFeedback(`<span class="ok">Correct!</span> <span class="subtle" style="font-weight:800;">Press Enter or click Next.</span>`, "Correct");
-}
-function showIncorrect(){
-  document.getElementById("markText").textContent = "✖";
-  document.getElementById("markText").className = "no";
-  setFeedback(`<span class="no">Incorrect.</span> <span class="subtle" style="font-weight:800;">Click “Show Steps” for a reminder.</span>`, "Incorrect");
-  document.getElementById("stepsBtn").style.display = "inline-block";
-}
-function submitAnswer(){
-  if(state.awaitingNext) return;
-
-  const raw = getAnswerPlain();
-  const userMap = parsePolyAnswer(raw, state.current.familySet);
-
-  state.total++;
-
-  if(!userMap){
-    state.streak = 0;
-    state.incorrect.push({q: stripHtml(state.current.qHTML), your: raw || "(blank)", correct: state.current.ansStr});
-    showIncorrect();
-    document.getElementById("answerPreview").textContent = state.current.ansStr;
-    beep(false);
-    updateStats();
-    return;
+function checkAnswer(){
+  if(state.evaluated)return;
+  const raw=$('#answer').value.trim();
+  if(!raw){
+    $('#feedback').textContent='Enter an answer first.';
+    $('#feedback').className='feedback incorrect';return;
+  }
+  const parsed=parsePolynomial(raw,state.current.familySet);
+  if(!parsed){
+    $('#feedback').textContent='Enter an expanded and simplified expression, for example 6x^2 + 3x.';
+    $('#feedback').className='feedback incorrect';return;
   }
 
-  const ok = mapsEqual(userMap, state.current.ansMap);
+  state.evaluated=true;
+  $('#answer').disabled=true;$('#check').disabled=true;$('#next').hidden=false;
 
-  if(ok){
-    state.correct++;
-    state.streak++;
-    state.score += 10;
-    if(state.streak % 5 === 0) state.score += 5;
-
-    showCorrect();
-    beep(true);
-
-    state.awaitingNext = true;
-    document.getElementById("nextBtn").disabled = false;
+  if(mapsEqual(parsed,state.current.ansMap)){
+    state.correct++;$('#feedback').textContent='Correct!';$('#feedback').className='feedback correct';
   }else{
-    state.streak = 0;
-    state.incorrect.push({q: stripHtml(state.current.qHTML), your: polyMapToCanonicalString(userMap), correct: state.current.ansStr});
-    showIncorrect();
-    document.getElementById("answerPreview").textContent = state.current.ansStr;
-    beep(false);
+    state.incorrect++;$('#feedback').textContent=`Incorrect. Correct answer: ${state.current.ansStr}`;
+    $('#feedback').className='feedback incorrect';$('#showSteps').hidden=false;
   }
-
-  updateStats();
+  $('#correctCount').textContent=state.correct;$('#incorrectCount').textContent=state.incorrect;
 }
 
-function showSteps(){
-  const cur = state.current;
-  const out = cur.outside;
-  const terms = cur.bracketTerms;
+$('#check').addEventListener('click',checkAnswer);
+$('#next').addEventListener('click',newQuestion);
+$('#showSteps').addEventListener('click',()=>{$('#steps').textContent=stepsText(state.current);$('#steps').hidden=false;$('#showSteps').hidden=true});
+$('#answer').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();state.evaluated?newQuestion():checkAnswer()}
+  else if(e.key==='Escape'&&!state.evaluated)$('#answer').value='';
+});
+$$('[data-exp]').forEach(b=>b.addEventListener('click',()=>{
+  if(state.evaluated)return;
+  const input=$('#answer'),text="^"+b.dataset.exp,start=input.selectionStart??input.value.length,end=input.selectionEnd??input.value.length;
+  input.value=input.value.slice(0,start)+text+input.value.slice(end);input.focus();input.setSelectionRange(start+2,start+2);
+}));
 
-  const lines = [];
-  lines.push(`<div style="font-weight:900; margin-bottom:6px;" class="subtle">Show Steps</div>`);
-  lines.push(`<div style="font-weight:850;">1) Distribute: multiply the outside factor into each bracket term.</div>`);
+$('#difficulty').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-diff]');if(!b)return;
+  state.difficulty=b.dataset.diff;
+  $$('#difficulty button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  if(state.mode==='practice')newQuestion();
+});
+$('#contrastBtn').addEventListener('click',()=>{const on=document.body.classList.toggle('high-contrast');$('#contrastBtn').setAttribute('aria-pressed',String(on))});
 
-  const distParts = [];
-  for(const t of terms){
-    distParts.push(distributeOneHTML(out, t));
-  }
-
-  lines.push(`<div style="margin-top:6px; font-family:var(--mono); font-weight:900;">= ${distParts.join(" ")}</div>`);
-  lines.push(`<div style="margin-top:10px; font-weight:850;">2) Combine like terms (if any).</div>`);
-  lines.push(`<div style="margin-top:10px; font-weight:950;">Correct simplified answer:</div>`);
-  lines.push(`<div style="margin-top:6px; font-family:var(--mono); font-size:18px; font-weight:900;">${cur.ansHTML}</div>`);
-
-  setFeedback(`<div style="margin-top:4px;">${lines.join("")}</div>`, "Steps shown");
-}
-
-function distributeOneHTML(out, t){
-  let coeff = out.coeff * t.coeff;
-  let mono = {};
-  if(out.v) mono[out.v] = out.exp;
-  mono = multiplyMono(mono, t.mono);
-
-  const key = keyFromMono(mono);
-  const monoObj = monoFromKey(key);
-
-  const abs = Math.abs(coeff);
-  const sign = coeff < 0 ? "-" : "+";
-  const cPart = (abs===1 && Object.keys(monoObj).length>0) ? "" : String(abs);
-
-  const vars = Object.keys(monoObj).sort();
-  let vPart = "";
-  for(const v of vars){
-    const e = monoObj[v];
-    vPart += v + (e===1 ? "" : "<sup>"+e+"</sup>");
-  }
-
-  const body = cPart + vPart;
-  return `${sign} ${body}`;
-}
-
-/* ===== Worksheet ===== */
-let worksheetData = [];
-function buildWorksheet(){
-  const grid = document.getElementById("wsGrid");
-  grid.innerHTML = "";
-
-  const size = parseInt(document.getElementById("worksheetSize").value, 10);
-  const diff = document.getElementById("difficulty").value;
-
-  worksheetData = [];
-  for(let i=0;i<size;i++){
-    const p = generateProblem(diff);
-    worksheetData.push(p);
-  }
-
-  for(let i=0;i<worksheetData.length;i++){
-    const p = worksheetData[i];
-
-    const item = document.createElement("div");
-    item.className = "wsItem";
-
-    const top = document.createElement("div");
-    top.className = "wsTop";
-
-    const num = document.createElement("div");
-    num.className = "wsNum";
-    num.textContent = (i+1) + ".";
-
-    const btn = document.createElement("button");
-    btn.className = "btn secondary";
-    btn.textContent = "Reveal";
-    btn.style.padding = "9px 12px";
-    btn.style.borderRadius = "12px";
-
-    top.appendChild(num);
-    top.appendChild(btn);
-
-    const expr = document.createElement("div");
-    expr.className = "wsExpr";
-    expr.innerHTML = p.qHTML;
-
-    const ans = document.createElement("div");
-    ans.className = "wsAnswer";
-    ans.id = "wsAns_" + i;
-    ans.innerHTML = `<div class="k">ANSWER</div><div class="v">${p.ansHTML}</div>`;
-
-    btn.addEventListener("click", ()=>{
-      const box = document.getElementById("wsAns_" + i);
-      const shown = box.style.display === "block";
-      box.style.display = shown ? "none" : "block";
-      btn.textContent = shown ? "Reveal" : "Hide";
-    });
-
-    item.appendChild(top);
-    item.appendChild(expr);
-    item.appendChild(ans);
-    grid.appendChild(item);
-  }
-}
-function wsRevealAll(){
-  for(let i=0;i<worksheetData.length;i++){
-    const box = document.getElementById("wsAns_" + i);
-    if(box) box.style.display = "block";
-    const item = box?.parentElement;
-    if(item){
-      const btn = item.querySelector("button");
-      if(btn) btn.textContent = "Hide";
-    }
-  }
-}
-function wsHideAll(){
-  for(let i=0;i<worksheetData.length;i++){
-    const box = document.getElementById("wsAns_" + i);
-    if(box) box.style.display = "none";
-    const item = box?.parentElement;
-    if(item){
-      const btn = item.querySelector("button");
-      if(btn) btn.textContent = "Reveal";
-    }
-  }
-}
-
-/* ===== Mode switch ===== */
 function setMode(mode){
-  const gamePanel = document.getElementById("gamePanel");
-  const wsPanel = document.getElementById("worksheetPanel");
-  const tabGame = document.getElementById("tabGame");
-  const tabWs = document.getElementById("tabWorksheet");
-
-  const isGame = (mode === "game");
-  gamePanel.style.display = isGame ? "block" : "none";
-  wsPanel.style.display = isGame ? "none" : "block";
-
-  tabGame.classList.toggle("active", isGame);
-  tabWs.classList.toggle("active", !isGame);
-
-  tabGame.setAttribute("aria-selected", isGame ? "true" : "false");
-  tabWs.setAttribute("aria-selected", !isGame ? "true" : "false");
-
-  if(!isGame){ buildWorksheet(); }
-  else{ setTimeout(()=>document.getElementById("answerInput").focus(), 0); }
+  state.mode=mode;const p=mode==='practice';
+  $('#practice').style.display=p?'grid':'none';$('#worksheet').style.display=p?'none':'block';
+  $('#practiceBtn').setAttribute('aria-pressed',String(p));$('#worksheetBtn').setAttribute('aria-pressed',String(!p));
+  if(p)newQuestion();else if(!$('#wsList').children.length)renderWorksheet();
 }
+$('#practiceBtn').addEventListener('click',()=>setMode('practice'));
+$('#worksheetBtn').addEventListener('click',()=>setMode('worksheet'));
 
-/* ===== Dev tests ===== */
-function isDev(){
-  try{
-    const u = new URL(window.location.href);
-    return u.searchParams.get("dev") === "1";
-  }catch(e){ return false; }
+function renderWorksheet(){
+  const list=$('#wsList');list.innerHTML='';
+  const count=Number($('#wsCount').value)||10;
+  for(let i=1;i<=count;i++){
+    const p=generate();
+    const item=document.createElement('div');item.className='ws-item';
+    item.innerHTML=`<div class="ws-expression"><strong>${i}.</strong> ${p.qHTML}</div>
+      <div style="margin-top:7px">Answer: ______________________________</div>
+      <button class="ws-reveal" aria-expanded="false">Reveal</button>
+      <div class="ws-answer">Answer: ${p.ansHTML}</div>`;
+    const b=item.querySelector('.ws-reveal'),a=item.querySelector('.ws-answer');
+    b.addEventListener('click',()=>{const showing=a.style.display==='block';a.style.display=showing?'none':'block';b.textContent=showing?'Reveal':'Hide';b.setAttribute('aria-expanded',String(!showing))});
+    list.appendChild(item);
+  }
 }
+$('#generateWs').addEventListener('click',renderWorksheet);
+$('#revealAll').addEventListener('click',()=>{$$('#wsList .ws-answer').forEach(a=>a.style.display='block');$$('#wsList .ws-reveal').forEach(b=>{b.textContent='Hide';b.setAttribute('aria-expanded','true')})});
+$('#hideAll').addEventListener('click',()=>{$$('#wsList .ws-answer').forEach(a=>a.style.display='none');$$('#wsList .ws-reveal').forEach(b=>{b.textContent='Reveal';b.setAttribute('aria-expanded','false')})});
+$('#printWs').addEventListener('click',()=>window.print());
+
 function runDevTests(){
-  const out = document.getElementById("devOut");
-  out.innerHTML = "";
-  let total = 0, passed = 0;
+  const fails=[];const assert=(n,c)=>{if(!c)fails.push(n)};
+  const set=new Set(["x","y","z"]);
+  const a=parsePolynomial("3x^2 + 6x",set),b=parsePolynomial("6x + 3x^2",set);
+  assert("term reorder",a&&b&&mapsEqual(a,b));
+  assert("repeated letter accepted",mapsEqual(parsePolynomial("3xx + 6x",set),a));
+  assert("unicode exponent",mapsEqual(parsePolynomial("3x² + 6x",set),a));
+  assert("reject brackets",parsePolynomial("3x(x+2)",set)===null);
+  assert("reject exponent 0",parsePolynomial("x^0",set)===null);
 
-  function t(name, fn){
-    total++;
-    const ok = !!fn();
-    if(ok) passed++;
-    const d = document.createElement("div");
-    d.className = "devLine";
-    d.innerHTML = `${ok ? '<span class="ok">PASS</span>' : '<span class="no">FAIL</span>'} — ${name}`;
-    out.appendChild(d);
+  for(let i=0;i<20000;i++){
+    for(const d of ["foundation","core","challenge"]){
+      const p=generate(d);
+      assert(d+" bracket",p.qHTML.includes("(")&&p.qHTML.includes(")"));
+      assert(d+" answer parses",mapsEqual(parsePolynomial(p.ansStr,p.familySet),p.ansMap));
+      assert(d+" exp cap",capExponents(p.ansMap,d==="challenge"?4:3));
+      if(d!=="challenge")assert(d+" one variable",p.vars.length===1);
+      if(d==="challenge")assert("challenge <=2 vars",p.vars.length<=2);
+    }
   }
-
-  t("helper button keeps exponent as exponent", ()=>{
-    const el = document.getElementById("answerInput");
-    el.innerHTML = "40y";
-    placeCaretAtEnd(el);
-    insertSupAtCaret(2);
-    return getAnswerPlain() === "40y^2";
-  });
-
-  t("typing plus works after exponent", ()=>{
-    const el = document.getElementById("answerInput");
-    el.innerHTML = "40y<sup>2</sup>";
-    placeCaretAtEnd(el);
-    insertTextAtCaret("+");
-    tidyAnswerInput();
-    return getAnswerPlain() === "40y^2+";
-  });
-
-  const summary = document.createElement("div");
-  summary.className = "devLine";
-  summary.innerHTML = `<span style="font-weight:900;">${passed}/${total}</span> tests passed.`;
-  out.prepend(summary);
+  console.log(fails.length?"DEV TESTS: FAIL":"DEV TESTS: PASS",fails);
 }
 
-/* ===== Events ===== */
-document.getElementById("submitBtn").addEventListener("click", submitAnswer);
-document.getElementById("nextBtn").addEventListener("click", newGameProblem);
-document.getElementById("clearBtn").addEventListener("click", clearAnswer);
-document.getElementById("stepsBtn").addEventListener("click", showSteps);
-
-document.getElementById("contrastToggle").addEventListener("change", (e)=>{
-  document.body.classList.toggle("high-contrast", e.target.checked);
-});
-
-document.getElementById("difficulty").addEventListener("change", ()=>{
-  const wsVisible = document.getElementById("worksheetPanel").style.display !== "none";
-  if(wsVisible) buildWorksheet();
-  else newGameProblem();
-});
-
-document.getElementById("worksheetSize").addEventListener("change", ()=>{
-  const wsVisible = document.getElementById("worksheetPanel").style.display !== "none";
-  if(wsVisible) buildWorksheet();
-});
-
-document.getElementById("wsGenerateBtn").addEventListener("click", buildWorksheet);
-document.getElementById("wsRevealAllBtn").addEventListener("click", wsRevealAll);
-document.getElementById("wsHideAllBtn").addEventListener("click", wsHideAll);
-
-document.getElementById("tabGame").addEventListener("click", ()=>setMode("game"));
-document.getElementById("tabWorksheet").addEventListener("click", ()=>setMode("worksheet"));
-document.getElementById("tabGame").addEventListener("keydown", (e)=>{ if(e.key==="Enter") setMode("game"); });
-document.getElementById("tabWorksheet").addEventListener("keydown", (e)=>{ if(e.key==="Enter") setMode("worksheet"); });
-
-document.getElementById("answerInput").addEventListener("keydown", (e)=>{
-  if(e.ctrlKey || e.metaKey || e.altKey) return;
-
-  if(e.key === "Escape"){
-    e.preventDefault();
-    clearAnswer();
-    return;
-  }
-
-  if(e.key === "Enter"){
-    e.preventDefault();
-    if(state.awaitingNext) newGameProblem();
-    else submitAnswer();
-    return;
-  }
-
-  const allowedPrintable = /^[0-9a-zA-Z+\- ]$/;
-  if(allowedPrintable.test(e.key)){
-    e.preventDefault();
-    insertTextAtCaret(e.key.toLowerCase());
-    tidyAnswerInput();
-    return;
-  }
-
-  if(e.key === "^"){
-    e.preventDefault();
-    insertTextAtCaret("^");
-    tidyAnswerInput();
-    return;
-  }
-});
-
-document.getElementById("answerInput").addEventListener("input", tidyAnswerInput);
-
-document.getElementById("answerInput").addEventListener("paste", (e)=>{
-  e.preventDefault();
-  const text = (e.clipboardData || window.clipboardData).getData("text") || "";
-  const cleaned = text.replace(/[^0-9a-zA-Z+\-^ ]/g, "");
-  insertTextAtCaret(cleaned.toLowerCase());
-  tidyAnswerInput();
-});
-
-document.getElementById("incorrectToggle").addEventListener("click", ()=>{
-  const list = document.getElementById("incorrectList");
-  const open = list.style.display === "block";
-  list.style.display = open ? "none" : "block";
-});
-
-document.querySelectorAll(".keyBtn[data-exp]").forEach(btn=>{
-  btn.addEventListener("click", ()=>{
-    insertSupAtCaret(btn.getAttribute("data-exp"));
-  });
-});
-
-/* ===== Init ===== */
-function init(){
-  if(isDev()){
-    document.getElementById("devPanel").style.display = "block";
-    runDevTests();
-  }
-  newGameProblem();
-  updateStats();
-}
-init();
+newQuestion();
+if(new URLSearchParams(location.search).get('dev')==='1')runDevTests();
 </script>
 </body>
 </html>
